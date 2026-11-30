@@ -1,0 +1,1885 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#263B36">
+  <meta name="description" content="Small-batch specialty coffee, freshly roasted by Kova Roasters. Find whole bean and ground coffee, brewing essentials, and flavored coffee packs.">
+  <title>Kova Roasters | Coffee for your own kind of morning</title>
+  <!-- DEPLOY STEP: Add the verified public site URL and matching image before packaging. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kova Roasters | Coffee for your own kind of morning">
+  <meta property="og:description" content="Small-batch specialty coffee, freshly roasted by Kova Roasters.">
+  <meta property="og:url" content="https://REPLACE-WITH-LIVE-URL/">
+  <meta property="og:image" content="https://REPLACE-WITH-LIVE-URL/assets/hero-static.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23263B36'/%3E%3Cpath d='M19 27h25v13a11 11 0 0 1-11 11h-3a11 11 0 0 1-11-11V27Z' fill='none' stroke='%23F1E9D9' stroke-width='3'/%3E%3Cpath d='M44 31h3a6 6 0 0 1 0 12h-4M24 17c-3 3 3 3 0 6m10-8c-3 3 3 3 0 6' fill='none' stroke='%23D37B68' stroke-linecap='round' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --canvas: #263B36;
+      --panel: #354B43;
+      --panel-raised: #40564C;
+      --accent: #D37B68;
+      --accent-hover: #E4957F;
+      --accent-muted: #8F5A4F;
+      --text-primary: #F1E9D9;
+      --text-secondary: #C3CDC2;
+      --line: rgba(225, 231, 214, .18);
+      --tshadow: 0 1px 2px rgba(9, 23, 20, .92), 0 4px 16px rgba(9, 23, 20, .72), 0 12px 42px rgba(9, 23, 20, .55);
+      --ease-out: cubic-bezier(.18, .72, .24, 1);
+      --ease-soft: cubic-bezier(.2, .6, .22, 1);
+      --display: "Fraunces", Georgia, serif;
+      --body: "Manrope", Arial, sans-serif;
+      --mono: "IBM Plex Mono", monospace;
+      --page-pad: clamp(1.15rem, 5vw, 5.5rem);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+      overflow-x: hidden;
+      overflow-x: clip;
+      background: var(--canvas);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      overflow-x: clip;
+      color: var(--text-primary);
+      background: var(--canvas);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.paused *,
+    body.paused *::before,
+    body.paused *::after { animation-play-state: paused !important; }
+
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    img, svg { max-width: 100%; }
+    ::selection { color: var(--canvas); background: var(--accent-hover); }
+
+    .environment {
+      position: fixed;
+      z-index: -1;
+      inset: -15%;
+      pointer-events: none;
+      opacity: .55;
+      background:
+        radial-gradient(ellipse at 16% 22%, rgba(111, 143, 117, .17), transparent 42%),
+        radial-gradient(ellipse at 84% 60%, rgba(211, 123, 104, .08), transparent 36%),
+        linear-gradient(135deg, rgba(40, 72, 62, .24), transparent 56%);
+      animation: room-drift 78s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes room-drift {
+      from { transform: translate(-1.2%, -.5%) scale(1); }
+      to { transform: translate(1.2%, .5%) scale(1.035); }
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 50;
+      top: .75rem;
+      left: .75rem;
+      padding: .7rem 1rem;
+      transform: translateY(-160%);
+      border-radius: 999px;
+      color: var(--canvas);
+      background: var(--text-primary);
+      transition: transform .25s var(--ease-out);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1.15rem var(--page-pad);
+      color: var(--text-primary);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: .86rem;
+      font-weight: 600;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .wordmark-mark {
+      width: 1.7rem;
+      height: 1.7rem;
+      flex: 0 0 auto;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.8vw, 2.6rem);
+      font-size: .82rem;
+      color: var(--text-secondary);
+    }
+
+    .header-nav a:not(.button) {
+      position: relative;
+      padding: .45rem 0;
+      transition: color .25s var(--ease-out);
+    }
+
+    .header-nav a:not(.button)::after {
+      position: absolute;
+      right: 0;
+      bottom: .2rem;
+      left: 0;
+      height: 1px;
+      content: "";
+      transform: scaleX(0);
+      transform-origin: right;
+      background: var(--accent);
+      transition: transform .35s var(--ease-out);
+    }
+
+    .header-nav a:not(.button):hover { color: var(--text-primary); }
+    .header-nav a:not(.button):hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      min-height: 3.1rem;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      overflow: hidden;
+      padding: .75rem 1.25rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #1f312b;
+      background: var(--accent);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .045em;
+      line-height: 1.2;
+      text-align: center;
+      transition: color .35s var(--ease-out), background .35s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+      box-shadow: 0 8px 24px rgba(13, 25, 21, .12);
+    }
+
+    .button::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      transform: translateX(-110%);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent);
+      transition: transform .55s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      color: #182923;
+      background: var(--accent-hover);
+      box-shadow: 0 12px 28px rgba(13, 25, 21, .22);
+    }
+
+    .button:hover::after { transform: translateX(110%); }
+    .button:active { transform: translateY(0) scale(.985); }
+    .button svg { width: 1rem; height: 1rem; flex: 0 0 auto; transition: transform .35s var(--ease-out); }
+    .button:hover svg { transform: translateX(3px); }
+    .button--quiet { color: var(--text-primary); background: transparent; border-color: var(--line); box-shadow: none; }
+    .button--quiet:hover { color: var(--text-primary); background: rgba(241, 233, 217, .08); box-shadow: none; }
+
+    .eyebrow {
+      margin: 0 0 1.1rem;
+      color: var(--accent-hover);
+      font-family: var(--mono);
+      font-size: .64rem;
+      letter-spacing: .13em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      height: 400vh;
+      background: var(--canvas);
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 38rem;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 75% 48%, rgba(128, 150, 118, .38), transparent 38%),
+        radial-gradient(ellipse at 47% 76%, rgba(211, 123, 104, .12), transparent 35%),
+        linear-gradient(130deg, #243B35 0%, #31473D 53%, #45564A 100%);
+    }
+
+    .hero-art {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 44% 58% at 68% 60%, rgba(177, 157, 127, .24), transparent 70%),
+        radial-gradient(ellipse 30% 38% at 83% 28%, rgba(213, 223, 186, .23), transparent 76%),
+        linear-gradient(105deg, rgba(33, 55, 48, .94), rgba(46, 67, 57, .78) 50%, rgba(58, 78, 65, .55));
+      transition: opacity 1.2s var(--ease-out);
+    }
+
+    .hero-art::before {
+      position: absolute;
+      top: 4%;
+      right: 8%;
+      width: min(45vw, 44rem);
+      height: 90%;
+      border-radius: 48% 52% 0 0;
+      content: "";
+      opacity: .46;
+      background: linear-gradient(150deg, rgba(225, 229, 200, .18), rgba(225, 229, 200, 0) 60%);
+      filter: blur(20px);
+      transform: rotate(-6deg);
+    }
+
+    .hero-illustration {
+      position: absolute;
+      top: 48%;
+      left: 68%;
+      width: min(48vw, 43rem);
+      overflow: visible;
+      transform: translate(-50%, -47%);
+      opacity: .93;
+      filter: drop-shadow(0 3.5rem 3rem rgba(8, 22, 18, .3));
+    }
+
+    .hero-video {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: cover;
+      object-position: center;
+      transition: opacity .8s var(--ease-out);
+      will-change: opacity;
+    }
+
+    .video-ready .hero-video { opacity: 1; }
+    .video-ready .hero-art { opacity: 0; }
+    .video-ready .poster { opacity: 0; }
+    .media-loading .hero-art { opacity: 0; }
+    .media-loading .poster { opacity: 1; }
+    .media-static .hero-video { opacity: 0; }
+    .media-static .hero-art { opacity: 0; }
+    .media-static .poster { opacity: 1; }
+    .poster {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      opacity: 0;
+      background-position: center;
+      background-size: cover;
+      transition: opacity .7s var(--ease-out);
+    }
+
+    .video-failed .hero-video { opacity: 0; }
+    .video-failed .poster { opacity: 1; }
+    .video-failed .hero-art { opacity: 0; }
+
+    .scrim {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 120% 90% at 50% 45%, rgba(10, 18, 15, 0) 32%, rgba(10, 18, 15, .64) 100%);
+    }
+
+    .hero-grain {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      opacity: .14;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-index {
+      position: absolute;
+      z-index: 2;
+      right: var(--page-pad);
+      bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      color: rgba(241, 233, 217, .7);
+      font-family: var(--mono);
+      font-size: .59rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero-index::before {
+      width: 2rem;
+      height: 1px;
+      content: "";
+      background: var(--accent);
+    }
+
+    .band {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: var(--page-pad);
+      width: min(37vw, 38rem);
+      padding: clamp(.8rem, 1.5vw, 1.4rem) clamp(.8rem, 1.5vw, 1.4rem) 1rem .4rem;
+      opacity: 0;
+      text-shadow: var(--tshadow);
+      transform: translateY(-48%);
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .band::before {
+      position: absolute;
+      z-index: -1;
+      inset: -12% -12% -15% -10%;
+      content: "";
+      opacity: calc(.28 + .72 * var(--k, 1));
+      background: radial-gradient(ellipse 78% 68% at 38% 50%, rgba(7, 16, 13, .69) 0%, rgba(7, 16, 13, .44) 50%, rgba(7, 16, 13, 0) 78%);
+      pointer-events: none;
+    }
+
+    .band--one { opacity: 1; }
+    .band--soft { width: min(40vw, 41rem); }
+    .band--settle { top: 48%; width: min(47vw, 45rem); }
+    .band .eyebrow { text-shadow: 0 1px 3px rgba(5, 12, 10, .95); }
+
+    .headline {
+      max-width: 13ch;
+      margin: 0;
+      color: var(--text-primary);
+      font-family: var(--display);
+      font-size: clamp(3.25rem, 6.2vw, 7.6rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+      text-wrap: balance;
+    }
+
+    .band--soft .headline { font-size: clamp(2.7rem, 5.3vw, 6.4rem); }
+    .band--settle .headline { font-size: clamp(3rem, 5.5vw, 6.7rem); }
+
+    .headline-visual { display: inline; }
+    .word { display: inline-block; padding: .035em 0 .08em; margin: -.035em 0 -.08em; white-space: nowrap; }
+    .char { display: inline-block; opacity: 1; transform: none; }
+    .band[data-entrance="drift"] .char {
+      --char-k: clamp(0, (var(--k, 0) - var(--th, 0)) * 2.8, 1);
+      opacity: var(--char-k);
+      transform: translateY(calc((1 - var(--char-k)) * -22px));
+    }
+    .band[data-entrance="rise"] .word {
+      --word-k: clamp(0, (var(--k, 0) - var(--th, 0)) * 3.2, 1);
+      opacity: var(--word-k);
+      transform: translateY(calc((1 - var(--word-k)) * 20px));
+    }
+    .word-space { display: inline-block; width: .28em; }
+
+    .headline-stack { position: relative; }
+    .soft-copy {
+      position: absolute;
+      inset: 0;
+      max-width: 13ch;
+      margin: 0;
+      color: var(--text-primary);
+      font-family: var(--display);
+      font-size: clamp(2.7rem, 5.3vw, 6.4rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+      text-wrap: balance;
+      opacity: calc(1 - var(--k, 0));
+      filter: blur(9px);
+      text-shadow: var(--tshadow);
+      pointer-events: none;
+    }
+
+    .band--soft .wordline { opacity: var(--k, 0); }
+    .band--settle .settle-subline {
+      max-width: 27ch;
+      margin: 1.05rem 0 0;
+      color: var(--text-secondary);
+      font-size: clamp(.95rem, 1.25vw, 1.2rem);
+      opacity: var(--settle-sub, 0);
+      transform: translateY(calc((1 - var(--settle-sub, 0)) * 12px));
+      transition: none;
+    }
+
+    .band--settle .button-row {
+      margin-top: 1.45rem;
+      opacity: var(--settle-button, 0);
+      transform: translateY(calc((1 - var(--settle-button, 0)) * 10px));
+    }
+
+    .band--settle .button { text-shadow: none; pointer-events: auto; }
+    .static-extra { display: none; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      clip-path: inset(50%) !important;
+    }
+
+    .loading-ring {
+      position: absolute;
+      z-index: 6;
+      top: 50%;
+      left: 50%;
+      width: 3.25rem;
+      height: 3.25rem;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+
+    .loading-ring.is-loading { opacity: .8; }
+    .loading-ring circle { stroke-dasharray: 126; stroke-dashoffset: var(--ld, 126); transition: stroke-dashoffset .12s linear; }
+
+    .scroll-cue {
+      position: absolute;
+      z-index: 4;
+      bottom: 1.9rem;
+      left: var(--page-pad);
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      color: rgba(241, 233, 217, .76);
+      font-family: var(--mono);
+      font-size: .61rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: opacity .35s ease;
+    }
+
+    .scroll-cue-line {
+      position: relative;
+      width: 2.7rem;
+      height: 1px;
+      overflow: hidden;
+      background: rgba(241, 233, 217, .28);
+    }
+
+    .scroll-cue-line::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      transform: translateX(-100%);
+      background: var(--accent-hover);
+      animation: cue-draw 2.8s var(--ease-soft) infinite;
+    }
+
+    @keyframes cue-draw {
+      0%, 15% { transform: translateX(-100%); }
+      60%, 100% { transform: translateX(100%); }
+    }
+
+    .hero-label {
+      position: absolute;
+      z-index: 4;
+      top: 7.2rem;
+      left: var(--page-pad);
+      padding: .38rem .65rem;
+      border: 1px solid rgba(241, 233, 217, .2);
+      border-radius: 999px;
+      color: rgba(241, 233, 217, .85);
+      background: rgba(14, 29, 24, .48);
+      font-family: var(--mono);
+      font-size: .58rem;
+      letter-spacing: .08em;
+      line-height: 1.4;
+      backdrop-filter: blur(10px);
+    }
+
+    .section {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(6rem, 12vw, 13rem) var(--page-pad);
+      isolation: isolate;
+    }
+
+    .section-inner { width: min(100%, 88rem); margin-inline: auto; }
+
+    .section-title {
+      max-width: 13ch;
+      margin: 0;
+      color: var(--text-primary);
+      font-family: var(--display);
+      font-size: clamp(2.9rem, 6.2vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -.06em;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .section-copy {
+      max-width: 48ch;
+      margin: 1.35rem 0 0;
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      line-height: 1.85;
+    }
+
+    .section-copy.ch { max-width: 44ch; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+    }
+
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal[data-delay="1"] { transition-delay: .08s; }
+    .reveal[data-delay="2"] { transition-delay: .16s; }
+    .reveal[data-delay="3"] { transition-delay: .24s; }
+    .reveal[data-delay="4"] { transition-delay: .32s; }
+    .reveal.is-visible { animation-play-state: running; }
+
+    .opening {
+      min-height: 84svh;
+      display: grid;
+      align-items: center;
+      background: linear-gradient(180deg, var(--canvas), #2A4039 72%, #2B4038);
+    }
+
+    .opening-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(15rem, .8fr);
+      align-items: end;
+      gap: clamp(2rem, 9vw, 10rem);
+    }
+
+    .opening .section-copy { max-width: 36ch; margin-bottom: .5rem; }
+
+    .ring-ornament {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      right: 5%;
+      width: min(38vw, 33rem);
+      aspect-ratio: 1;
+      border: 1px solid rgba(211, 123, 104, .24);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+
+    .opening.in-view .ring-ornament { animation: ring-breathe 12s ease-in-out infinite; }
+
+    .ring-ornament::before,
+    .ring-ornament::after {
+      position: absolute;
+      inset: 8%;
+      border: 1px solid rgba(211, 123, 104, .17);
+      border-radius: 50%;
+      content: "";
+      transform: rotate(-18deg) scaleX(.93);
+    }
+
+    .ring-ornament::after { inset: 17%; border-color: rgba(211, 123, 104, .12); transform: rotate(24deg) scaleX(1.08); }
+
+    @keyframes ring-breathe {
+      0%, 100% { opacity: .5; transform: translateY(-50%) scale(.98); }
+      50% { opacity: .85; transform: translateY(-50%) scale(1.02); }
+    }
+
+    .taster {
+      background:
+        radial-gradient(ellipse at 80% 48%, rgba(120, 146, 118, .18), transparent 42%),
+        linear-gradient(145deg, #2C433B, #253A34 65%, #273B35);
+    }
+
+    .taster-grid {
+      display: grid;
+      grid-template-columns: minmax(18rem, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(3rem, 10vw, 11rem);
+    }
+
+    .taster-art {
+      position: relative;
+      min-height: clamp(25rem, 48vw, 43rem);
+      border: 1px solid rgba(241, 233, 217, .12);
+      border-radius: 48% 48% 2rem 2rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 60%, rgba(205, 189, 156, .2), transparent 36%),
+        radial-gradient(ellipse at 50% 18%, rgba(130, 155, 126, .34), transparent 52%),
+        linear-gradient(160deg, #40564B, #2A4238 64%, #233B34);
+      box-shadow: inset 0 0 4rem rgba(14, 30, 24, .22), 0 2rem 4rem rgba(12, 27, 22, .16);
+    }
+
+    .taster-art > img {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 76% center;
+      transform: scale(1.02);
+      transition: transform 16s var(--ease-soft);
+    }
+
+    .taster.in-view .taster-art > img { transform: scale(1.14); }
+
+    .taster-art::before,
+    .taster-art::after {
+      position: absolute;
+      z-index: 1;
+      top: 18%;
+      left: 50%;
+      width: 74%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(227, 164, 139, .34);
+      border-radius: 50%;
+      content: "";
+      transform: translateX(-50%) scaleY(.44) rotate(-11deg);
+    }
+
+    .taster-art::after { top: 21%; width: 54%; border-color: rgba(227, 164, 139, .22); transform: translateX(-50%) scaleY(.44) rotate(15deg); }
+
+    .taster-disclosure {
+      position: absolute;
+      z-index: 2;
+      bottom: 1rem;
+      right: 1rem;
+      padding: .48rem .72rem;
+      border: 1px solid rgba(241, 233, 217, .24);
+      border-radius: 999px;
+      color: var(--text-primary);
+      background: rgba(23, 39, 32, .72);
+      font-family: var(--mono);
+      font-size: .55rem;
+      letter-spacing: .04em;
+      backdrop-filter: blur(10px);
+    }
+
+    .taster-copy { max-width: 38rem; }
+    .taster-copy .section-copy { max-width: 40ch; }
+    .taster-note { display: flex; align-items: center; gap: .7rem; margin: 2rem 0; color: var(--text-secondary); font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
+    .taster-note::before { width: 1.8rem; height: 1px; content: ""; background: var(--accent); }
+
+    .shelf {
+      padding-top: clamp(6rem, 10vw, 10rem);
+      padding-bottom: clamp(7rem, 13vw, 14rem);
+      background: #DADDCF;
+      color: #253C35;
+    }
+
+    .shelf .eyebrow { color: #9D5C4B; }
+    .shelf .section-title { color: #253C35; }
+    .shelf .section-copy { color: #526A5E; }
+
+    .shelf-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: clamp(3rem, 6vw, 6rem);
+    }
+
+    .shelf-heading .section-title { max-width: 10ch; }
+    .shelf-heading .section-copy { max-width: 32ch; margin-bottom: .35rem; }
+
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr 1fr;
+      align-items: start;
+      gap: clamp(1rem, 2.2vw, 2.25rem);
+    }
+
+    .shelf-card { position: relative; display: flex; flex-direction: column; }
+    .shelf-card:nth-child(2) { margin-top: 5rem; }
+    .shelf-card:nth-child(3) { margin-top: 1.5rem; }
+
+    .shelf-art {
+      position: relative;
+      min-height: clamp(17rem, 28vw, 28rem);
+      overflow: hidden;
+      border-radius: 47% 47% 1rem 1rem;
+      background: var(--panel);
+    }
+
+    .shelf-card:nth-child(2) .shelf-art { border-radius: 1rem 1rem 47% 47%; }
+
+    .shelf-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 15s var(--ease-soft), filter 1s var(--ease-soft);
+    }
+
+    .shelf-art::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, rgba(14, 25, 20, .23), transparent 34%, transparent 65%, rgba(14, 25, 20, .34));
+      pointer-events: none;
+    }
+
+    .shelf-art::before {
+      position: absolute;
+      z-index: 1;
+      inset: -35% -60%;
+      content: "";
+      opacity: 0;
+      transform: translateX(-28%) rotate(8deg);
+      background: linear-gradient(100deg, transparent 43%, rgba(241, 233, 217, .16) 50%, transparent 57%);
+      transition: opacity .45s ease, transform .8s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .shelf-card:hover .shelf-art::before,
+    .shelf-card:focus-within .shelf-art::before { opacity: 1; transform: translateX(28%) rotate(8deg); }
+
+    .shelf.in-view .shelf-art img { transform: scale(1.13); filter: saturate(1.04); }
+
+    .shelf-number {
+      position: absolute;
+      z-index: 1;
+      top: 1.2rem;
+      left: 1.2rem;
+      color: rgba(241, 233, 217, .78);
+      font-family: var(--mono);
+      font-size: .62rem;
+      letter-spacing: .08em;
+    }
+
+    .asset-badge {
+      position: absolute;
+      z-index: 2;
+      right: .75rem;
+      bottom: .75rem;
+      padding: .38rem .58rem;
+      border: 1px solid rgba(241, 233, 217, .3);
+      border-radius: 999px;
+      color: var(--text-primary);
+      background: rgba(23, 39, 32, .76);
+      font-family: var(--mono);
+      font-size: .48rem;
+      letter-spacing: .04em;
+      backdrop-filter: blur(8px);
+    }
+
+    .shelf-card h3 {
+      margin: 1.25rem 0 .45rem;
+      color: #253C35;
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 2.4vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      transition: color .35s var(--ease-out), transform .35s var(--ease-out);
+    }
+
+    .shelf-card:hover h3, .shelf-card:focus-within h3 { color: #9D5C4B; transform: translateX(3px); }
+
+    .shelf-card p { max-width: 30ch; margin: 0; color: #526A5E; font-size: .92rem; line-height: 1.75; }
+
+    .ai-disclosure {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      margin-top: 2rem;
+      padding: .48rem .75rem;
+      border: 1px solid rgba(37, 60, 53, .18);
+      border-radius: 999px;
+      color: #526A5E;
+      font-family: var(--mono);
+      font-size: .57rem;
+      letter-spacing: .04em;
+    }
+
+    .ai-disclosure svg { width: .9rem; height: .9rem; }
+
+    .brew {
+      display: grid;
+      min-height: 90svh;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 78% 52%, rgba(122, 152, 119, .17), transparent 40%),
+        linear-gradient(180deg, #263B36, #2A4139);
+    }
+
+    .brew-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, .8fr);
+      align-items: center;
+      gap: clamp(3rem, 11vw, 12rem);
+    }
+
+    .hold-card {
+      position: relative;
+      display: grid;
+      min-height: 26rem;
+      place-items: center;
+      border: 1px solid rgba(241, 233, 217, .16);
+      border-radius: 50% 50% 1.5rem 1.5rem;
+      background: radial-gradient(ellipse at 50% 44%, rgba(211, 123, 104, .11), transparent 44%), rgba(241, 233, 217, .025);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hold-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: 10%;
+      border: 1px solid rgba(211, 123, 104, .18);
+      border-radius: 50%;
+      content: "";
+      transform: scaleY(.72) rotate(-8deg);
+    }
+
+    .brew.in-view .hold-card::before { animation: hold-orbit 18s linear infinite; }
+
+    @keyframes hold-orbit { to { transform: scaleY(.72) rotate(352deg); } }
+
+    .hold-button {
+      position: relative;
+      display: grid;
+      width: clamp(12rem, 23vw, 18rem);
+      aspect-ratio: 1;
+      place-items: center;
+      padding: 1.8rem;
+      border: 0;
+      border-radius: 50%;
+      color: var(--text-primary);
+      background: radial-gradient(circle at 48% 42%, #456353, #2B453A 70%);
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform .3s var(--ease-out), background .4s var(--ease-out);
+    }
+
+    .hold-button:hover { transform: scale(1.025); }
+    .hold-button:active { transform: scale(.985); }
+    .hold-button[aria-pressed="true"] { background: radial-gradient(circle at 48% 42%, #79574A, #3B4B3E 72%); }
+    .hold-button svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+    .hold-button circle.track { fill: none; stroke: rgba(241, 233, 217, .15); stroke-width: 1; }
+    .hold-button circle.progress { fill: none; stroke: var(--accent-hover); stroke-width: 1.5; stroke-dasharray: 314; stroke-dashoffset: calc(314 * (1 - var(--hold-progress, 0))); stroke-linecap: round; transition: stroke-dashoffset .08s linear; }
+    .hold-label { max-width: 11ch; font-family: var(--display); font-size: clamp(1.25rem, 2vw, 1.8rem); line-height: 1.05; text-align: center; text-wrap: balance; }
+    .hold-label small { display: block; margin-top: .85rem; color: var(--text-secondary); font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    .brew-choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .65rem;
+      max-height: 0;
+      margin-top: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(8px);
+      transition: max-height .75s var(--ease-out), margin-top .75s var(--ease-out), opacity .5s var(--ease-out), transform .65s var(--ease-out);
+    }
+
+    .brew.is-open .brew-choices { max-height: 8rem; margin-top: 1.6rem; opacity: 1; transform: translateY(0); }
+
+    .choice-link {
+      display: grid;
+      min-height: 4.2rem;
+      place-items: center;
+      padding: .6rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      color: var(--text-secondary);
+      background: rgba(241, 233, 217, .035);
+      font-size: .69rem;
+      line-height: 1.3;
+      text-align: center;
+      transition: color .3s ease, background .3s ease, border-color .3s ease, transform .3s ease;
+    }
+
+    .choice-link:hover { color: var(--text-primary); background: rgba(211, 123, 104, .12); border-color: rgba(211, 123, 104, .45); transform: translateY(-2px); }
+
+    .faq {
+      background: #DADDCF;
+      color: #253C35;
+    }
+
+    .faq .eyebrow { color: #9D5C4B; }
+    .faq .section-title { max-width: 9ch; color: #253C35; }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 11vw, 12rem); }
+    .faq-list { border-top: 1px solid rgba(37, 60, 53, .22); }
+    .faq-item { border-bottom: 1px solid rgba(37, 60, 53, .22); }
+
+    .faq-item summary {
+      position: relative;
+      display: flex;
+      min-height: 5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      padding: 1rem 0;
+      color: #253C35;
+      font-family: var(--display);
+      font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+      line-height: 1.2;
+      list-style: none;
+      cursor: pointer;
+      transition: color .25s var(--ease-out);
+    }
+
+    .faq-item summary:hover, .faq-item[open] summary { color: #9D5C4B; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; content: "+"; color: #A65E4D; font-family: var(--body); font-size: 1.35rem; font-weight: 400; text-align: center; transition: transform .3s var(--ease-out); }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-answer { max-width: 48ch; margin: -.1rem 0 1.5rem; color: #526A5E; font-size: .92rem; line-height: 1.8; }
+
+    .faq-item[open] .faq-answer { animation: faq-answer-arrive .38s var(--ease-out) both; }
+
+    @keyframes faq-answer-arrive {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .closing {
+      position: relative;
+      min-height: 78svh;
+      display: grid;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 65%, rgba(211, 123, 104, .16), transparent 38%),
+        linear-gradient(180deg, #DADDCF, #CCD4C6 13%, #2A4139 75%, #263B36);
+    }
+
+    .closing::before {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      width: min(42vw, 34rem);
+      aspect-ratio: 1;
+      border: 1px solid rgba(227, 164, 139, .24);
+      border-radius: 50%;
+      content: "";
+      transform: translateX(-50%) scaleY(.48);
+      pointer-events: none;
+    }
+
+    .closing.in-view::before { animation: closing-ring 15s ease-in-out infinite; }
+
+    @keyframes closing-ring {
+      0%, 100% { transform: translateX(-50%) scaleY(.48) rotate(-8deg); }
+      50% { transform: translateX(-50%) scaleY(.48) rotate(8deg); }
+    }
+
+    .closing .section-inner { position: relative; z-index: 1; }
+    .closing .eyebrow { margin-bottom: 1.35rem; }
+    .closing .section-title { max-width: 12ch; margin-inline: auto; }
+    .closing .section-copy { max-width: 41ch; margin: 1.3rem auto 2rem; }
+
+    .site-footer {
+      padding: 2.2rem var(--page-pad) 1.6rem;
+      border-top: 1px solid var(--line);
+      background: var(--canvas);
+    }
+
+    .section-thread {
+      position: absolute;
+      top: 0;
+      right: 2%;
+      width: min(48vw, 39rem);
+      height: 100%;
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    .section-thread path {
+      fill: none;
+      stroke: rgba(211, 123, 104, .46);
+      stroke-width: 1.1;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; padding-bottom: 2rem; }
+    .footer-brand p { max-width: 33ch; margin: .8rem 0 0; color: var(--text-secondary); font-size: .82rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.4rem; color: var(--text-secondary); font-size: .77rem; }
+    .footer-links a { transition: color .25s ease; }
+    .footer-links a:hover { color: var(--text-primary); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: rgba(195, 205, 194, .7); font-family: var(--mono); font-size: .55rem; letter-spacing: .04em; }
+    .footer-bottom p { margin: 0; }
+
+    .focus-ring:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 4px; }
+
+    @media (pointer: coarse) {
+      .button, .choice-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .choice-link { display: grid; }
+    }
+
+    @media (max-width: 900px) {
+      .header-nav { gap: 1rem; }
+      .header-nav a:not(.button):nth-child(2) { display: none; }
+      .opening-grid { grid-template-columns: 1fr .8fr; gap: 3rem; }
+      .taster-grid { gap: 4rem; }
+      .brew-grid { gap: 4rem; }
+      .faq-grid { gap: 4rem; }
+      .shelf-card:nth-child(2) { margin-top: 3rem; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --page-pad: 1.25rem; }
+      .site-header { gap: 1rem; padding-top: .85rem; }
+      .wordmark { gap: .5rem; font-size: .68rem; letter-spacing: .1em; }
+      .wordmark-mark { width: 1.45rem; height: 1.45rem; }
+      .header-nav { gap: .65rem; font-size: .72rem; }
+      .header-nav a:not(.button) { display: none; }
+      .header-nav .button { min-height: 2.7rem; padding: .65rem .85rem; font-size: .68rem; }
+      .hero-stage { min-height: 0; }
+      .hero-illustration { top: 43%; left: 55%; width: 93vw; opacity: .7; }
+      .hero-art { background: radial-gradient(ellipse at 58% 45%, rgba(128, 150, 118, .4), transparent 52%), linear-gradient(155deg, #263C35, #45564A); }
+      .hero-index { right: var(--page-pad); bottom: 1.3rem; font-size: .52rem; }
+      .hero-label { top: auto; bottom: 4.2rem; left: var(--page-pad); font-size: .52rem; }
+      .scroll-cue { display: none; }
+      .section { padding-block: 5.5rem; }
+      .opening { min-height: 78svh; }
+      .opening-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .ring-ornament { top: 38%; right: -25%; width: 78vw; }
+      .section-title { font-size: clamp(2.8rem, 14vw, 4.6rem); }
+      .taster-grid { grid-template-columns: 1fr; gap: 2.6rem; }
+      .taster-art { min-height: 24rem; max-width: 29rem; width: 100%; margin-inline: auto; }
+      .taster-copy { order: -1; }
+      .shelf-heading { display: block; }
+      .shelf-heading .section-copy { margin-top: 1rem; }
+      .shelf-grid { grid-template-columns: 1fr; gap: 2.8rem; }
+      .shelf-card:nth-child(2), .shelf-card:nth-child(3) { margin-top: 0; }
+      .shelf-art { min-height: 24rem; border-radius: 47% 47% 1rem 1rem; }
+      .shelf-card:nth-child(2) .shelf-art { border-radius: 1rem 1rem 47% 47%; }
+      .brew { min-height: 0; }
+      .brew-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hold-card { min-height: 23rem; }
+      .hold-button { width: 13rem; }
+      .brew-choices { grid-template-columns: 1fr; }
+      .brew.is-open .brew-choices { max-height: 18rem; }
+      .choice-link { min-height: 3.5rem; }
+      .faq-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .closing { min-height: 70svh; }
+      .closing::before { top: 18%; width: 86vw; }
+      .footer-top, .footer-bottom { flex-direction: column; }
+      .footer-top { padding-bottom: 1.5rem; }
+      .footer-bottom { gap: .5rem; }
+    }
+
+    @media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce) {
+      .hero { height: auto; min-height: 100svh; }
+      .hero-stage { position: relative; top: auto; height: 100svh; min-height: 37rem; }
+      .band { display: none; }
+      .band--one {
+        top: auto;
+        right: var(--page-pad);
+        bottom: clamp(6.5rem, 15vh, 9rem);
+        left: var(--page-pad);
+        display: block;
+        width: auto;
+        padding: 1.1rem 1rem 1.2rem .3rem;
+        opacity: 1;
+        transform: none;
+      }
+      .band--one::before { inset: -16% -8% -18% -8%; opacity: .75; background: radial-gradient(ellipse 95% 90% at 32% 60%, rgba(7, 16, 13, .74), rgba(7, 16, 13, .52) 55%, rgba(7, 16, 13, 0) 100%); }
+      .band--one .eyebrow { display: none; }
+      .band--one .headline { max-width: 12ch; font-size: clamp(3.1rem, 14vw, 5rem); opacity: 1 !important; transform: none !important; }
+      .band--one .char { opacity: 1 !important; transform: none !important; }
+      .band--one .static-extra { display: block; max-width: 31ch; }
+      .band--one .static-extra p { margin: .85rem 0 1.2rem; color: var(--text-secondary); font-size: .88rem; text-shadow: var(--tshadow); }
+      .band--one .static-extra .button { text-shadow: none; }
+      .hero-label { top: auto; bottom: 2rem; left: var(--page-pad); }
+      .hero-index { display: none; }
+      .section-thread { right: -15%; width: 85vw; opacity: .22; }
+      .loading-ring { display: none; }
+      .scroll-cue { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .brew-choices { max-height: 18rem; margin-top: 1.6rem; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the coffee</a>
+  <div class="environment" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Kova Roasters home">
+      <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 14h17v8.5A6.5 6.5 0 0 1 16.5 29h-4A6.5 6.5 0 0 1 6 22.5V14Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M23 16h2.2a3.4 3.4 0 0 1 0 6.8H23M11 5c-2.8 2.5 2.8 2.5 0 5m7-6c-2.8 2.5 2.8 2.5 0 5" fill="none" stroke="var(--accent-hover)" stroke-linecap="round" stroke-width="1.4"/>
+      </svg>
+      <span>Kova Roasters</span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#coffee">Our coffee</a>
+      <a href="#brew">Brew your way</a>
+      <a class="button shop-link" href="#taster">Shop All Coffee <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-label="Kova Roasters coffee">
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-illustration" viewBox="0 0 760 780" role="presentation">
+            <defs>
+              <linearGradient id="cup" x1=".1" y1=".1" x2=".9" y2="1">
+                <stop offset="0" stop-color="#D9DCC4" stop-opacity=".62"/>
+                <stop offset=".5" stop-color="#8DAB8B" stop-opacity=".33"/>
+                <stop offset="1" stop-color="#D37B68" stop-opacity=".25"/>
+              </linearGradient>
+              <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#C59169" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#573D31" stop-opacity=".94"/>
+              </linearGradient>
+              <radialGradient id="window" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#E8E4C9" stop-opacity=".46"/>
+                <stop offset="1" stop-color="#E8E4C9" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="387" cy="401" rx="338" ry="320" fill="url(#window)"/>
+            <path d="M368 82c-20 34 24 33 5 66-15 25 15 33 6 63" fill="none" stroke="#E6E4D1" stroke-opacity=".44" stroke-width="4" stroke-linecap="round"/>
+            <path d="M421 96c-18 27 18 34 5 58-12 23 12 34 6 53" fill="none" stroke="#E6E4D1" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+            <path d="M394 154c-5 42-1 73-3 121" fill="none" stroke="#D37B68" stroke-opacity=".72" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M231 282c4 11 19 19 45 20h226c26-1 41-9 45-20l-30 245c-4 46-48 81-94 81H355c-47 0-90-35-94-81l-30-245Z" fill="url(#cup)" stroke="#E7E2CE" stroke-opacity=".62" stroke-width="2"/>
+            <ellipse cx="389" cy="283" rx="158" ry="34" fill="#D7D9C1" fill-opacity=".27" stroke="#E7E2CE" stroke-opacity=".7" stroke-width="2"/>
+            <ellipse cx="389" cy="286" rx="139" ry="23" fill="url(#coffee)" fill-opacity=".94"/>
+            <ellipse cx="389" cy="286" rx="94" ry="13" fill="none" stroke="#E6B28A" stroke-opacity=".66" stroke-width="2"/>
+            <path d="M547 326c107-2 117 138 20 148l-37 1" fill="none" stroke="#E7E2CE" stroke-opacity=".62" stroke-width="15" stroke-linecap="round"/>
+            <path d="M548 344c62 0 75 91 17 103" fill="none" stroke="#8EAB8B" stroke-opacity=".44" stroke-width="8" stroke-linecap="round"/>
+            <path d="M290 626c62 33 142 39 201 12" fill="none" stroke="#E1B398" stroke-opacity=".34" stroke-width="2"/>
+            <ellipse cx="389" cy="646" rx="205" ry="28" fill="#132720" fill-opacity=".18"/>
+          </svg>
+        </div>
+        <div class="poster" id="heroPoster" aria-hidden="true"></div>
+        <video class="hero-video" id="heroVideo" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <span class="hero-label chip" id="heroMediaLabel">AI-generated video atmosphere, not product footage</span>
+
+        <div class="band band--one" data-band data-start="0" data-end="0.35" data-entrance="drift">
+          <p class="eyebrow">Kova Roasters / coffee at your pace</p>
+          <h1 class="headline wordline" data-copy="Let the morning take its time."><span class="sr-only">Let the morning take its time.</span></h1>
+          <div class="static-extra">
+            <p>Small-batch specialty coffee, roasted fresh. Whole bean or ground.</p>
+            <a class="button shop-link" href="#taster">Shop All Coffee <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+
+        <div class="band band--soft" data-band data-start="0.36" data-end="0.70" data-entrance="blur">
+          <p class="eyebrow">A fresh start, made in small batches</p>
+          <div class="headline-stack">
+            <p class="soft-copy" aria-hidden="true">Small-batch coffee, freshly roasted.</p>
+            <h2 class="headline wordline" data-copy="Small-batch coffee, freshly roasted."><span class="sr-only">Small-batch coffee, freshly roasted.</span></h2>
+          </div>
+        </div>
+
+        <div class="band band--settle" data-band data-start="0.71" data-end="1" data-entrance="rise">
+          <p class="eyebrow">Kova Roasters</p>
+          <h2 class="headline wordline" data-copy="Coffee for your own kind of morning."><span class="sr-only">Coffee for your own kind of morning.</span></h2>
+          <p class="settle-subline">Whole bean, ground, and flavored coffee packs.</p>
+          <div class="button-row"><a class="button shop-link" href="#taster">Shop All Coffee <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue-line"></span><span>Watch the pour settle</span></div>
+        <div class="hero-index" aria-hidden="true">One good cup / 01</div>
+        <svg class="loading-ring" id="loadingRing" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
+      </div>
+    </section>
+
+    <section class="section opening" id="coffee" data-reveal-section>
+      <div class="ring-ornament" aria-hidden="true"></div>
+      <svg class="section-thread" viewBox="0 0 500 780" aria-hidden="true"><path id="brewPath" data-draw pathLength="1000" d="M260 0C72 126 414 202 236 330S89 532 258 780"/></svg>
+      <div class="section-inner opening-grid">
+        <div class="reveal">
+          <p class="eyebrow">Kova Roasters / coffee at your pace</p>
+          <h2 class="section-title">A good cup begins before the first sip.</h2>
+        </div>
+        <p class="section-copy reveal" data-delay="2">Small-batch specialty coffee, freshly roasted and ready for the way you brew.</p>
+      </div>
+    </section>
+
+    <section class="section taster" id="taster" data-reveal-section>
+      <div class="section-inner taster-grid">
+        <div class="taster-art reveal" data-delay="2">
+          <img src="assets/hero-static.webp" alt="Coffee pouring into a pale celadon cup beside a bright café window." loading="lazy" decoding="async">
+          <span class="shelf-number">A KOVA MORNING / 01</span>
+          <span class="taster-disclosure">AI-generated photo · atmosphere only</span>
+        </div>
+        <div class="taster-copy reveal">
+          <p class="eyebrow">A good place to begin</p>
+          <h2 class="section-title">Find your first Kova coffee.</h2>
+          <p class="section-copy">Small-batch roasts in whole bean or ground, with room to find the cup you love.</p>
+          <p class="taster-note">Roasted fresh · Whole bean or ground</p>
+          <a class="button shop-link" href="#taster">Shop All Coffee <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shelf" id="shelf" data-reveal-section>
+      <div class="section-inner">
+        <div class="shelf-heading">
+          <div class="reveal">
+            <p class="eyebrow">The Kova shelf</p>
+            <h2 class="section-title">Choose what sounds good today.</h2>
+          </div>
+          <p class="section-copy reveal" data-delay="2">Small-batch coffee, brewing essentials, and flavored coffee packs.</p>
+        </div>
+        <div class="shelf-grid">
+          <article class="shelf-card reveal" data-delay="1">
+            <div class="shelf-art">
+              <img src="assets/beans-ground.webp" alt="Roasted coffee beans and ground coffee in a ceramic dish." loading="lazy" decoding="async">
+              <span class="shelf-number">01 / COFFEE</span><span class="asset-badge">AI-generated photo</span>
+            </div>
+            <h3>Whole bean &amp; ground</h3>
+            <p>Small-batch specialty coffee, freshly roasted.</p>
+          </article>
+          <article class="shelf-card reveal" data-delay="2">
+            <div class="shelf-art">
+              <img src="assets/brew-tools.webp" alt="A pour-over dripper, hand grinders, and a celadon cup on a sunlit counter." loading="lazy" decoding="async">
+              <span class="shelf-number">02 / BREW</span><span class="asset-badge">AI-generated photo</span>
+            </div>
+            <h3>Brew essentials</h3>
+            <p>Simple tools for making a cup your way.</p>
+          </article>
+          <article class="shelf-card reveal" data-delay="3">
+            <div class="shelf-art">
+              <img src="assets/flavored-coffee.webp" alt="A cup of coffee, beans, and plain sample pouches in a quiet morning kitchen." loading="lazy" decoding="async">
+              <span class="shelf-number">03 / SOMETHING DIFFERENT</span><span class="asset-badge">AI-generated photo</span>
+            </div>
+            <h3>Flavored packs</h3>
+            <p>A little more choice for the cup you want today.</p>
+          </article>
+        </div>
+        <span class="ai-disclosure"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor"/><path d="M10 9v5m0-8h.01" stroke="currentColor" stroke-linecap="round"/></svg>AI-generated atmosphere images, not product photography</span>
+      </div>
+    </section>
+
+    <section class="section brew" id="brew" data-reveal-section>
+      <div class="section-inner brew-grid">
+        <div class="reveal">
+          <p class="eyebrow">Your cup, your pace</p>
+          <h2 class="section-title">Let it bloom.</h2>
+          <p class="section-copy ch">Hold the ring for a breath. Then choose the way you like to brew.</p>
+          <div class="brew-choices" id="brewChoices" aria-hidden="true">
+            <a class="choice-link shop-link" href="#taster">Whole bean</a>
+            <a class="choice-link shop-link" href="#taster">Ground coffee</a>
+            <a class="choice-link shop-link" href="#taster">Flavored packs</a>
+          </div>
+        </div>
+        <div class="hold-card reveal" data-delay="2">
+          <button class="hold-button" id="holdButton" type="button" aria-pressed="false" aria-describedby="holdHelp">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="45"/><circle class="progress" cx="50" cy="50" r="45"/></svg>
+            <span class="hold-label">Press and hold to bloom<small id="holdHelp">Three quiet seconds</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="questions" data-reveal-section>
+      <div class="section-inner faq-grid">
+        <div class="reveal">
+          <p class="eyebrow">Before the first cup</p>
+          <h2 class="section-title">A few good questions.</h2>
+        </div>
+        <div class="faq-list reveal" data-delay="2">
+          <details class="faq-item">
+            <summary>Can I choose whole bean or ground?</summary>
+            <p class="faq-answer">Yes. Kova Roasters offers both formats.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What else can I shop?</summary>
+            <p class="faq-answer">Brewing essentials and flavored coffee packs are also part of the Kova shelf.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="shop" data-reveal-section>
+      <div class="section-inner reveal">
+        <p class="eyebrow">The first sip</p>
+        <h2 class="section-title">Make room for a good cup.</h2>
+        <p class="section-copy">Explore Kova Roasters and find what sounds like your morning.</p>
+        <a class="button shop-link" href="#taster">Shop All Coffee <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top">
+          <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14h17v8.5A6.5 6.5 0 0 1 16.5 29h-4A6.5 6.5 0 0 1 6 22.5V14Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M23 16h2.2a3.4 3.4 0 0 1 0 6.8H23M11 5c-2.8 2.5 2.8 2.5 0 5m7-6c-2.8 2.5 2.8 2.5 0 5" fill="none" stroke="var(--accent-hover)" stroke-linecap="round" stroke-width="1.4"/></svg>
+          <span>Kova Roasters</span>
+        </a>
+        <p>Small-batch specialty coffee, freshly roasted.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#coffee">Our coffee</a>
+        <a href="#brew">Brew your way</a>
+        <a class="shop-link" href="#taster">Shop All Coffee</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Atmosphere imagery is AI-generated and is not product photography.</p>
+      <p>© <span id="year">2026</span> Kova Roasters</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const MEDIA_READY = true;
+      const VIDEO_URL = 'assets/hero-background.mp4';
+      const POSTER_URL = 'assets/hero-poster.webp';
+      const STATIC_URL = 'assets/hero-static.webp';
+      const VIDEO_BYTES = 1744862;
+      const SHOP_URL = ''; // Add the verified Shopify collection URL before launch.
+      const STALL_MS = 20000;
+      const RING_LENGTH = 126;
+
+      const hero = document.querySelector('.hero');
+      const stage = document.getElementById('heroStage');
+      const video = document.getElementById('heroVideo');
+      const poster = document.getElementById('heroPoster');
+      const ring = document.getElementById('loadingRing');
+      const heroMediaLabel = document.getElementById('heroMediaLabel');
+      const bands = [...document.querySelectorAll('[data-band]')].map(el => ({
+        el,
+        start: Number(el.dataset.start),
+        end: Number(el.dataset.end),
+        entrance: el.dataset.entrance,
+        lastOpacity: -1,
+        lastK: -1,
+        lastActive: null
+      }));
+
+      const GATES = [
+        '(max-width: 720px)',
+        '(orientation: portrait) and (max-width: 1024px)',
+        '(orientation: portrait) and (pointer: coarse)',
+        '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
+        '(prefers-reduced-motion: reduce)'
+      ];
+      const MQLS = GATES.map(query => matchMedia(query));
+      let scrollCopyOn = false;
+      let heroOnScreen = false;
+      let target = 0;
+      let shown = 0;
+      let rafId = null;
+      let lastTick = 0;
+      let loadStart = performance.now();
+      let loadK = 0;
+      let started = false;
+      let motionComplete = false;
+      let interactionComplete = false;
+      let videoFailed = false;
+
+      function setHeroMediaLabel(type) {
+        if (!heroMediaLabel) return;
+        heroMediaLabel.textContent = type === 'video'
+          ? 'AI-generated video atmosphere, not product footage'
+          : 'AI-generated photo atmosphere, not product photography';
+      }
+
+      function clamp(value, low, high) { return Math.min(high, Math.max(low, value)); }
+      function smoothstep(value, edge0, edge1) {
+        const t = clamp((value - edge0) / (edge1 - edge0), 0, 1);
+        return t * t * (3 - 2 * t);
+      }
+
+      function seedRandom(seed) {
+        let value = seed >>> 0;
+        return () => (value = (value * 1664525 + 1013904223) >>> 0) / 4294967296;
+      }
+
+      function splitHeadlines() {
+        const random = seedRandom(25011991);
+        document.querySelectorAll('.wordline').forEach((line, index) => {
+          const copy = line.dataset.copy || '';
+          const visual = document.createElement('span');
+          visual.className = 'headline-visual';
+          visual.setAttribute('aria-hidden', 'true');
+          copy.split(' ').forEach((word, wordIndex) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'word';
+            wordSpan.style.setProperty('--th', (index === 0 ? random() * .12 : (wordIndex / Math.max(copy.split(' ').length, 1)) * .15).toFixed(3));
+            [...word].forEach(character => {
+              const charSpan = document.createElement('span');
+              charSpan.className = 'char';
+              charSpan.textContent = character;
+              charSpan.style.setProperty('--th', (random() * .48).toFixed(3));
+              wordSpan.appendChild(charSpan);
+            });
+            visual.appendChild(wordSpan);
+            if (wordIndex < copy.split(' ').length - 1) {
+              const space = document.createElement('span');
+              space.className = 'word-space';
+              space.setAttribute('aria-hidden', 'true');
+              visual.appendChild(space);
+            }
+          });
+          line.appendChild(visual);
+        });
+      }
+
+      function heroProgress() {
+        const rect = hero.getBoundingClientRect();
+        const total = Math.max(1, hero.offsetHeight - window.innerHeight);
+        return clamp(-rect.top / total, 0, 1);
+      }
+
+      function setBandOpacity(band, opacity) {
+        if (Math.abs(opacity - band.lastOpacity) < .006) return;
+        band.lastOpacity = opacity;
+        band.el.style.opacity = opacity.toFixed(3);
+      }
+
+      function setBandK(band, k) {
+        if (Math.abs(k - band.lastK) < .008) return;
+        band.lastK = k;
+        band.el.style.setProperty('--k', k.toFixed(3));
+      }
+
+      function updateCaptions(progress, now = performance.now()) {
+        const rampElapsed = clamp((now - loadStart) / 1300, 0, 1);
+        loadK = smoothstep(rampElapsed, 0, 1);
+
+        bands.forEach((band, index) => {
+          const { start, end, entrance } = band;
+          const fade = Math.min(.02, (end - start) / 3);
+          const fadeIn = index === 0 ? 1 : smoothstep(progress, start, start + fade);
+          const fadeOut = index === bands.length - 1 ? 1 : 1 - smoothstep(progress, end - fade, end);
+          const opacity = fadeIn * fadeOut;
+          let k = clamp((progress - start) / Math.min(.025, (end - start) * .35), 0, 1);
+          if (index === 0) k = Math.max(k, loadK);
+          setBandOpacity(band, opacity);
+          setBandK(band, k);
+          const isActive = opacity > .5;
+          if (isActive !== band.lastActive) {
+            band.lastActive = isActive;
+            band.el.setAttribute('aria-hidden', String(!isActive));
+            band.el.inert = !isActive;
+          }
+
+          if (entrance === 'rise') {
+            const sub = clamp((k - .66) * 4, 0, 1);
+            const button = clamp((k - .78) * 5, 0, 1);
+            band.el.style.setProperty('--settle-sub', sub.toFixed(3));
+            band.el.style.setProperty('--settle-button', button.toFixed(3));
+          }
+        });
+      }
+
+      video.addEventListener('error', () => {
+        videoFailed = true;
+        ring.classList.remove('is-loading');
+        stage.classList.remove('media-loading', 'media-static', 'video-ready');
+        stage.classList.add('video-failed');
+        setHeroMediaLabel('photo');
+      });
+
+      function tick(now) {
+        if (!scrollCopyOn || !heroOnScreen) { rafId = null; lastTick = 0; return; }
+        const dt = Math.min(100, now - (lastTick || now));
+        lastTick = now;
+        const k = .16;
+        shown += (target - shown) * (1 - Math.pow(1 - k, dt / 16.667));
+        if (Math.abs(target - shown) < .0005) {
+          shown = target;
+          rafId = null;
+          lastTick = 0;
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+        updateCaptions(shown, now);
+      }
+
+      function onScroll() {
+        target = heroProgress();
+        if (rafId === null && heroOnScreen && scrollCopyOn) rafId = requestAnimationFrame(tick);
+        drawSectionLines();
+      }
+
+      async function loadHeroBlob() {
+        const controller = new AbortController();
+        let watchdog = setTimeout(() => controller.abort(), STALL_MS);
+        const response = await fetch(VIDEO_URL, { priority: 'low', signal: controller.signal });
+        if (!response.ok) throw new Error('Hero video could not be loaded.');
+        const total = Number(response.headers.get('Content-Length')) || VIDEO_BYTES;
+
+        if (!response.body || total > 0 && total <= 8_000_000) {
+          const blob = await response.blob();
+          clearTimeout(watchdog);
+          ring.style.setProperty('--ld', 0);
+          video.src = URL.createObjectURL(blob);
+          video.load();
+          return;
+        }
+
+        const reader = response.body.getReader();
+        const chunks = [];
+        let received = 0;
+        let lastPaint = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          clearTimeout(watchdog);
+          watchdog = setTimeout(() => controller.abort(), STALL_MS);
+          chunks.push(value);
+          received += value.length;
+          const fraction = total ? Math.min(1, received / total) : 0;
+          if (performance.now() - lastPaint > 100 || fraction === 1) {
+            lastPaint = performance.now();
+            ring.style.setProperty('--ld', String(Math.round(RING_LENGTH * (1 - fraction))));
+          }
+        }
+        clearTimeout(watchdog);
+        ring.style.setProperty('--ld', 0);
+        video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+        video.load();
+      }
+
+      function failVideo() {
+        videoFailed = true;
+        ring.classList.remove('is-loading');
+        stage.classList.remove('media-loading', 'media-static', 'video-ready');
+        stage.classList.add('video-failed');
+        setHeroMediaLabel('photo');
+      }
+
+      function playHeroVideo() {
+        const attempt = video.play();
+        if (attempt && typeof attempt.catch === 'function') attempt.catch(failVideo);
+      }
+
+      function onVideoCanPlay() {
+        ring.classList.remove('is-loading');
+        videoFailed = false;
+        if (scrollCopyOn) {
+          stage.classList.remove('video-failed', 'media-loading', 'media-static');
+          stage.classList.add('video-ready');
+          setHeroMediaLabel('video');
+          playHeroVideo();
+        } else {
+          video.pause();
+          stage.classList.remove('video-ready', 'media-loading', 'video-failed');
+          stage.classList.add('media-static');
+          setHeroMediaLabel('photo');
+        }
+      }
+
+      function startHeroMedia() {
+        if (started || !MEDIA_READY) return;
+        started = true;
+        stage.classList.remove('media-static', 'video-failed');
+        stage.classList.add('media-loading');
+        ring.classList.add('is-loading');
+        video.addEventListener('canplay', onVideoCanPlay, { once: true });
+        if (window.location.protocol === 'file:') {
+          video.src = VIDEO_URL;
+          video.load();
+          return;
+        }
+        loadHeroBlob().catch(failVideo);
+      }
+
+      function initHeroOnce() {
+        if (!MEDIA_READY) return;
+        poster.style.backgroundImage = `url('${POSTER_URL}')`;
+        poster.dataset.loaded = 'true';
+        stage.classList.remove('media-static', 'video-failed');
+        stage.classList.add('media-loading');
+        if (started) return;
+        const posterImage = new Image();
+        posterImage.onload = startHeroMedia;
+        posterImage.onerror = startHeroMedia;
+        posterImage.src = POSTER_URL;
+        setTimeout(startHeroMedia, 4000);
+      }
+
+      function enableScrollCopy() {
+        if (scrollCopyOn) return;
+        scrollCopyOn = true;
+        if (MEDIA_READY && videoFailed) {
+          stage.classList.remove('media-loading', 'media-static', 'video-ready');
+          stage.classList.add('video-failed');
+          setHeroMediaLabel('photo');
+        } else if (MEDIA_READY && started && video.readyState >= 2) {
+          stage.classList.remove('media-loading', 'media-static', 'video-failed');
+          stage.classList.add('video-ready');
+          setHeroMediaLabel('video');
+          playHeroVideo();
+        } else {
+          initHeroOnce();
+          setHeroMediaLabel('video');
+        }
+        addEventListener('scroll', onScroll, { passive: true });
+        bands.forEach(band => { band.lastOpacity = -1; band.lastK = -1; });
+        unpinFinalStates();
+        updateCaptions(heroProgress());
+        onScroll();
+      }
+
+      function disableScrollCopy() {
+        if (scrollCopyOn) {
+          scrollCopyOn = false;
+          removeEventListener('scroll', onScroll);
+        }
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+        lastTick = 0;
+        if (MEDIA_READY) {
+          video.pause();
+          stage.classList.remove('media-loading', 'video-ready', 'video-failed');
+          stage.classList.add('media-static');
+          poster.style.backgroundImage = `url('${STATIC_URL}')`;
+          setHeroMediaLabel('photo');
+        }
+        updateCaptions(0);
+      }
+
+      const GATE_LIST = GATES.map(query => matchMedia(query));
+      function applyHeroMode() {
+        if (GATE_LIST.some(query => query.matches)) {
+          setHeroMediaLabel('photo');
+          disableScrollCopy();
+        } else {
+          setHeroMediaLabel('video');
+          enableScrollCopy();
+        }
+      }
+      GATE_LIST.forEach(query => query.addEventListener('change', applyHeroMode));
+
+      const heroObserver = new IntersectionObserver(entries => {
+        heroOnScreen = entries[0].isIntersecting;
+        if (heroOnScreen && scrollCopyOn) {
+          onScroll();
+          if (MEDIA_READY && video.readyState >= 2 && !video.ended) playHeroVideo();
+        }
+        else if (!heroOnScreen && rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+          lastTick = 0;
+        }
+        if (!heroOnScreen) video.pause();
+      }, { threshold: 0 });
+      heroObserver.observe(hero);
+
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            entry.target.querySelectorAll('.reveal').forEach(item => item.classList.add('in'));
+          } else {
+            entry.target.classList.remove('in-view');
+          }
+        });
+      }, { threshold: .14 });
+      document.querySelectorAll('[data-reveal-section]').forEach(section => revealObserver.observe(section));
+
+      const drawItems = [...document.querySelectorAll('[data-draw]')];
+      function drawSectionLines() {
+        drawItems.forEach(path => {
+          const rect = path.closest('section').getBoundingClientRect();
+          const range = Math.max(1, rect.height + window.innerHeight);
+          const progress = clamp((window.innerHeight - rect.top) / range, 0, 1);
+          const value = Math.round((1 - progress) * 1000);
+          if (path.dataset.lastDash === String(value)) return;
+          path.dataset.lastDash = String(value);
+          path.style.strokeDashoffset = String(value);
+        });
+      }
+
+      function pinFinalStates() {
+        motionComplete = true;
+        document.querySelectorAll('.reveal').forEach(item => item.classList.add('in'));
+        document.querySelectorAll('[data-reveal-section]').forEach(section => section.classList.add('in-view'));
+        document.querySelectorAll('[data-draw]').forEach(path => { path.style.strokeDashoffset = '0'; });
+        document.querySelectorAll('.brew').forEach(section => section.classList.add('is-open'));
+        const holdButton = document.getElementById('holdButton');
+        const brewChoices = document.getElementById('brewChoices');
+        if (holdButton) {
+          holdButton.setAttribute('aria-pressed', 'true');
+          holdButton.style.setProperty('--hold-progress', '1');
+          holdButton.querySelector('small').textContent = 'Choose your coffee';
+        }
+        if (brewChoices) brewChoices.setAttribute('aria-hidden', 'false');
+        if (!scrollCopyOn) updateCaptions(0);
+      }
+
+      function unpinFinalStates() {
+        if (!motionComplete) return;
+        motionComplete = false;
+        document.querySelectorAll('.reveal').forEach(item => item.classList.remove('in'));
+        document.querySelectorAll('[data-reveal-section]').forEach(section => section.classList.remove('in-view'));
+        document.querySelectorAll('.brew').forEach(section => section.classList.toggle('is-open', interactionComplete));
+        if (!interactionComplete) {
+          const holdButton = document.getElementById('holdButton');
+          const brewChoices = document.getElementById('brewChoices');
+          if (holdButton) {
+            holdButton.setAttribute('aria-pressed', 'false');
+            holdButton.style.setProperty('--hold-progress', '0');
+            holdButton.querySelector('small').textContent = 'Three quiet seconds';
+          }
+          if (brewChoices) brewChoices.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      addEventListener('scroll', drawSectionLines, { passive: true });
+
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      reducedMotion.addEventListener('change', event => {
+        if (event.matches) {
+          pinFinalStates();
+          disableScrollCopy();
+        } else {
+          applyHeroMode();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        document.body.classList.toggle('paused', document.hidden);
+        if (document.hidden) {
+          video.pause();
+          if (rafId !== null) cancelAnimationFrame(rafId);
+          rafId = null;
+          lastTick = 0;
+        } else if (scrollCopyOn) {
+          if (MEDIA_READY && video.readyState >= 2 && !video.ended) playHeroVideo();
+          onScroll();
+        }
+      });
+
+      function bindBloom() {
+        const button = document.getElementById('holdButton');
+        const section = document.querySelector('.brew');
+        const choices = document.getElementById('brewChoices');
+        if (!button || !section) return;
+        let holdFrame = null;
+        let holdStart = 0;
+        const holdDuration = 3000;
+
+        function finishBloom() {
+          interactionComplete = true;
+          section.classList.add('is-open');
+          button.setAttribute('aria-pressed', 'true');
+          button.style.setProperty('--hold-progress', '1');
+          button.querySelector('small').textContent = 'Choose your coffee';
+          choices.setAttribute('aria-hidden', 'false');
+        }
+
+        function resetBloom() {
+          if (holdFrame !== null) cancelAnimationFrame(holdFrame);
+          holdFrame = null;
+          if (section.classList.contains('is-open')) return;
+          button.setAttribute('aria-pressed', 'false');
+          button.style.setProperty('--hold-progress', '0');
+        }
+
+        function animateHold(now) {
+          const progress = clamp((now - holdStart) / holdDuration, 0, 1);
+          button.style.setProperty('--hold-progress', progress.toFixed(3));
+          if (progress >= 1) {
+            holdFrame = null;
+            finishBloom();
+          } else {
+            holdFrame = requestAnimationFrame(animateHold);
+          }
+        }
+
+        function beginBloom(event) {
+          if (event && event.button !== undefined && event.button !== 0) return;
+          if (reducedMotion.matches) { finishBloom(); return; }
+          event?.preventDefault();
+          if (section.classList.contains('is-open')) return;
+          holdStart = performance.now();
+          button.setAttribute('aria-pressed', 'true');
+          holdFrame = requestAnimationFrame(animateHold);
+        }
+
+        button.addEventListener('pointerdown', beginBloom);
+        button.addEventListener('pointerup', resetBloom);
+        button.addEventListener('pointerleave', resetBloom);
+        button.addEventListener('pointercancel', resetBloom);
+        button.addEventListener('keydown', event => {
+          if ((event.code === 'Space' || event.code === 'Enter') && !event.repeat) beginBloom(event);
+        });
+        button.addEventListener('keyup', event => {
+          if (event.code === 'Space' || event.code === 'Enter') resetBloom();
+        });
+        button.addEventListener('click', () => { if (reducedMotion.matches) finishBloom(); });
+      }
+
+      function setupShopLinks() {
+        const href = SHOP_URL || '#shelf';
+        document.querySelectorAll('.shop-link').forEach(link => {
+          link.href = href;
+          if (SHOP_URL) link.target = '_self';
+        });
+      }
+
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+      splitHeadlines();
+      setupShopLinks();
+      bindBloom();
+      applyHeroMode();
+      drawSectionLines();
+      if (reducedMotion.matches) pinFinalStates();
+      addEventListener('resize', drawSectionLines, { passive: true });
+    })();
+  </script>
+</body>
+</html>
