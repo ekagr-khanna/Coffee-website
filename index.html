@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kova Roasters | Coffee for your own kind of morning">
   <meta property="og:description" content="Small-batch specialty coffee, freshly roasted by Kova Roasters.">
-  <meta property="og:url" content="https://REPLACE-WITH-LIVE-URL/">
-  <meta property="og:image" content="https://REPLACE-WITH-LIVE-URL/assets/hero-static.webp">
+  <meta property="og:url" content="https://happynoob120.github.io/Coffee-website/">
+  <meta property="og:image" content="https://happynoob120.github.io/Coffee-website/assets/hero-static.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +119,14 @@
       gap: 2rem;
       padding: 1.15rem var(--page-pad);
       color: var(--text-primary);
+      transition: transform .7s var(--ease-out), background .45s ease, padding .45s var(--ease-out);
+    }
+
+    .site-header.is-ready { animation: header-arrive .85s var(--ease-out) both; }
+
+    @keyframes header-arrive {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .wordmark {
@@ -166,6 +174,74 @@
 
     .header-nav a:not(.button):hover { color: var(--text-primary); }
     .header-nav a:not(.button):hover::after { transform: scaleX(1); transform-origin: left; }
+    .header-nav a[aria-current="location"] { color: var(--text-primary); }
+    .header-nav a[aria-current="location"]::after { transform: scaleX(1); transform-origin: left; }
+
+    .nav-toggle {
+      display: none;
+      width: 2.8rem;
+      height: 2.8rem;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(241, 233, 217, .25);
+      border-radius: 50%;
+      color: var(--text-primary);
+      background: rgba(19, 35, 29, .48);
+      cursor: pointer;
+      transition: background .3s ease, border-color .3s ease, transform .3s var(--ease-out);
+    }
+
+    .nav-toggle:hover { border-color: var(--accent-hover); background: rgba(19, 35, 29, .78); }
+    .nav-toggle svg { width: 1.15rem; height: 1.15rem; }
+    .nav-toggle .menu-line { transform-origin: center; transition: transform .3s var(--ease-out), opacity .2s ease; }
+    .site-header.nav-open .nav-toggle .menu-line:first-child { transform: translateY(4px) rotate(45deg); }
+    .site-header.nav-open .nav-toggle .menu-line:nth-child(2) { opacity: 0; }
+    .site-header.nav-open .nav-toggle .menu-line:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+    .page-progress {
+      position: fixed;
+      z-index: 60;
+      inset: 0 0 auto;
+      height: 2px;
+      pointer-events: none;
+      background: rgba(241, 233, 217, .12);
+    }
+
+    .page-progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scaleX(var(--page-progress, 0));
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--accent), #E9C4A0 72%, rgba(241, 233, 217, .8));
+      box-shadow: 0 0 12px rgba(228, 149, 127, .5);
+      will-change: transform;
+    }
+
+    .cursor-ring, .cursor-dot {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+
+    .cursor-ring {
+      width: 2.4rem;
+      height: 2.4rem;
+      border: 1px solid rgba(241, 233, 217, .72);
+      transition: width .28s var(--ease-out), height .28s var(--ease-out), border-color .28s ease, background .28s ease, opacity .2s ease;
+    }
+
+    .cursor-dot { width: .28rem; height: .28rem; background: var(--accent-hover); transition: opacity .2s ease; }
+    .cursor-ring.is-active { width: 3.3rem; height: 3.3rem; border-color: rgba(228, 149, 127, .8); background: rgba(228, 149, 127, .08); }
+    .cursor-visible .cursor-ring, .cursor-visible .cursor-dot { opacity: 1; }
+    .has-custom-cursor, .has-custom-cursor a, .has-custom-cursor button, .has-custom-cursor summary { cursor: none; }
 
     .button {
       position: relative;
@@ -188,6 +264,10 @@
       transition: color .35s var(--ease-out), background .35s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
       box-shadow: 0 8px 24px rgba(13, 25, 21, .12);
     }
+
+    .button[data-magnetic] { translate: var(--mag-x, 0px) var(--mag-y, 0px); }
+
+    .button[data-magnetic], .product-more[data-magnetic] { transition: translate .28s var(--ease-out), color .35s var(--ease-out), background .35s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
 
     .button::after {
       position: absolute;
@@ -236,10 +316,21 @@
       min-height: 38rem;
       overflow: hidden;
       isolation: isolate;
+      --hero-progress: 0;
       background:
         radial-gradient(ellipse at 75% 48%, rgba(128, 150, 118, .38), transparent 38%),
         radial-gradient(ellipse at 47% 76%, rgba(211, 123, 104, .12), transparent 35%),
         linear-gradient(130deg, #243B35 0%, #31473D 53%, #45564A 100%);
+    }
+
+    .hero-stage::after {
+      position: absolute;
+      z-index: 1;
+      inset: 34% 0 0;
+      content: "";
+      opacity: var(--handoff-progress, 0);
+      background: linear-gradient(180deg, rgba(38, 59, 54, 0), rgba(38, 59, 54, .78) 100%);
+      pointer-events: none;
     }
 
     .hero-art {
@@ -252,6 +343,9 @@
         radial-gradient(ellipse 30% 38% at 83% 28%, rgba(213, 223, 186, .23), transparent 76%),
         linear-gradient(105deg, rgba(33, 55, 48, .94), rgba(46, 67, 57, .78) 50%, rgba(58, 78, 65, .55));
       transition: opacity 1.2s var(--ease-out);
+      transform: scale(calc(1 + var(--hero-progress, 0) * .065)) translateY(calc(var(--hero-progress, 0) * -1%));
+      transform-origin: center center;
+      will-change: transform;
     }
 
     .hero-art::before {
@@ -277,6 +371,7 @@
       transform: translate(-50%, -47%);
       opacity: .93;
       filter: drop-shadow(0 3.5rem 3rem rgba(8, 22, 18, .3));
+      translate: 0 calc(var(--hero-progress, 0) * -16px);
     }
 
     .hero-video {
@@ -290,6 +385,8 @@
       object-position: center;
       transition: opacity .8s var(--ease-out);
       will-change: opacity;
+      transform: scale(calc(1 + var(--hero-progress, 0) * .065)) translateY(calc(var(--hero-progress, 0) * -1%));
+      transform-origin: center center;
     }
 
     .video-ready .hero-video { opacity: 1; }
@@ -308,6 +405,8 @@
       background-position: center;
       background-size: cover;
       transition: opacity .7s var(--ease-out);
+      transform: scale(calc(1 + var(--hero-progress, 0) * .065)) translateY(calc(var(--hero-progress, 0) * -1%));
+      transform-origin: center center;
     }
 
     .video-failed .hero-video { opacity: 0; }
@@ -320,6 +419,7 @@
       inset: 0;
       pointer-events: none;
       background: radial-gradient(ellipse 120% 90% at 50% 45%, rgba(10, 18, 15, 0) 32%, rgba(10, 18, 15, .64) 100%);
+      opacity: calc(.82 + var(--hero-progress, 0) * .18);
     }
 
     .hero-grain {
@@ -363,7 +463,7 @@
       padding: clamp(.8rem, 1.5vw, 1.4rem) clamp(.8rem, 1.5vw, 1.4rem) 1rem .4rem;
       opacity: 0;
       text-shadow: var(--tshadow);
-      transform: translateY(-48%);
+      transform: translate(var(--copy-shift-x, 0px), calc(-48% + var(--copy-shift-y, 0px)));
       pointer-events: none;
       will-change: opacity, transform;
     }
@@ -378,7 +478,7 @@
       pointer-events: none;
     }
 
-    .band--one { opacity: 1; }
+    .band--one { opacity: 0; }
     .band--soft { width: min(40vw, 41rem); }
     .band--settle { top: 48%; width: min(47vw, 45rem); }
     .band .eyebrow { text-shadow: 0 1px 3px rgba(5, 12, 10, .95); }
@@ -405,6 +505,7 @@
       --char-k: clamp(0, (var(--k, 0) - var(--th, 0)) * 2.8, 1);
       opacity: var(--char-k);
       transform: translateY(calc((1 - var(--char-k)) * -22px));
+      filter: blur(calc((1 - var(--char-k)) * 7px));
     }
     .band[data-entrance="rise"] .word {
       --word-k: clamp(0, (var(--k, 0) - var(--th, 0)) * 3.2, 1);
@@ -493,7 +594,10 @@
       letter-spacing: .1em;
       text-transform: uppercase;
       transition: opacity .35s ease;
+      animation: cue-arrive 1s .35s var(--ease-out) both;
     }
+
+    @keyframes cue-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .scroll-cue-line {
       position: relative;
@@ -561,6 +665,11 @@
       color: var(--text-secondary);
       font-size: clamp(1rem, 1.35vw, 1.2rem);
       line-height: 1.85;
+    }
+
+    [data-story-section] .section-title {
+      translate: 0 calc((.5 - var(--story-progress, .5)) * 10px);
+      transition: translate .12s linear;
     }
 
     .section-copy.ch { max-width: 44ch; }
@@ -659,10 +768,12 @@
       object-fit: cover;
       object-position: 76% center;
       transform: scale(1.02);
-      transition: transform 16s var(--ease-soft);
+      transition: transform .55s var(--ease-soft);
     }
 
-    .taster.in-view .taster-art > img { transform: scale(1.14); }
+    .taster.in-view .taster-art > img {
+      transform: scale(calc(1.08 + var(--story-progress, .5) * .06)) translateY(calc((.5 - var(--story-progress, .5)) * 16px));
+    }
 
     .taster-art::before,
     .taster-art::after {
@@ -730,7 +841,7 @@
       gap: clamp(1rem, 2.2vw, 2.25rem);
     }
 
-    .shelf-card { position: relative; display: flex; flex-direction: column; }
+    .shelf-card { position: relative; display: flex; flex-direction: column; transition: transform .5s var(--ease-out); }
     .shelf-card:nth-child(2) { margin-top: 5rem; }
     .shelf-card:nth-child(3) { margin-top: 1.5rem; }
 
@@ -751,7 +862,7 @@
       height: 100%;
       object-fit: cover;
       transform: scale(1.02);
-      transition: transform 15s var(--ease-soft), filter 1s var(--ease-soft);
+      transition: transform .55s var(--ease-soft), filter .8s var(--ease-soft);
     }
 
     .shelf-art::after {
@@ -777,7 +888,10 @@
     .shelf-card:hover .shelf-art::before,
     .shelf-card:focus-within .shelf-art::before { opacity: 1; transform: translateX(28%) rotate(8deg); }
 
-    .shelf.in-view .shelf-art img { transform: scale(1.13); filter: saturate(1.04); }
+    .shelf.in-view .shelf-art img {
+      transform: scale(calc(1.08 + var(--story-progress, .5) * .06)) translateY(calc((.5 - var(--story-progress, .5)) * 13px));
+      filter: saturate(1.04);
+    }
 
     .shelf-number {
       position: absolute;
@@ -820,6 +934,34 @@
     .shelf-card:hover h3, .shelf-card:focus-within h3 { color: #9D5C4B; transform: translateX(3px); }
 
     .shelf-card p { max-width: 30ch; margin: 0; color: #526A5E; font-size: .92rem; line-height: 1.75; }
+
+    .product-more {
+      display: inline-flex;
+      min-height: 2.8rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: .7rem;
+      margin-top: 1.1rem;
+      padding: .65rem .85rem;
+      border: 1px solid rgba(37, 60, 53, .2);
+      border-radius: 999px;
+      color: #354B43;
+      background: transparent;
+      font-size: .72rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: color .3s ease, background .3s ease, border-color .3s ease, transform .35s var(--ease-out);
+    }
+
+    .product-more svg { width: .95rem; height: .95rem; transition: transform .3s var(--ease-out); }
+    .product-more:hover, .product-more:focus-visible { color: #F1E9D9; background: #354B43; border-color: #354B43; transform: translateY(-2px); }
+    .product-more:hover svg { transform: translateX(3px); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .shelf-card:hover { transform: translateY(-5px); }
+      .shelf-card:hover .shelf-art img { transform: scale(1.17); }
+    }
 
     .ai-disclosure {
       display: inline-flex;
@@ -978,6 +1120,93 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .visit {
+      background:
+        radial-gradient(ellipse at 16% 12%, rgba(111, 143, 117, .13), transparent 36%),
+        linear-gradient(145deg, #263B36, #2C433B 70%, #263B36);
+    }
+
+    .visit-heading { max-width: 44rem; margin-bottom: clamp(2.4rem, 5vw, 5rem); }
+    .visit-heading .section-title { max-width: 11ch; }
+    .visit-heading .section-copy { max-width: 48ch; }
+    .visit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 2vw, 1.8rem); }
+
+    .visit-card {
+      position: relative;
+      min-height: 20rem;
+      overflow: hidden;
+      padding: clamp(1.4rem, 2.6vw, 2.4rem);
+      border: 1px solid rgba(241, 233, 217, .13);
+      border-radius: 1.2rem;
+      background: linear-gradient(145deg, rgba(241, 233, 217, .07), rgba(241, 233, 217, .025));
+      transition: transform .5s var(--ease-out), border-color .4s ease, background .4s ease;
+    }
+
+    .visit-card::before {
+      position: absolute;
+      top: -35%;
+      right: -25%;
+      width: 75%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      content: "";
+      opacity: .5;
+      background: radial-gradient(circle, rgba(211, 123, 104, .12), transparent 68%);
+      transition: transform .8s var(--ease-out), opacity .4s ease;
+      pointer-events: none;
+    }
+
+    .visit-card:hover, .visit-card:focus-within { border-color: rgba(228, 149, 127, .42); background: rgba(241, 233, 217, .06); transform: translateY(-4px); }
+    .visit-card:hover::before { opacity: .85; transform: scale(1.16); }
+    .visit-card .eyebrow { margin: .2rem 0 .75rem; font-size: .58rem; }
+    .visit-card h3 { max-width: 14ch; margin: 0 0 1.2rem; font-family: var(--display); font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 500; line-height: 1.12; }
+    .visit-icon { position: absolute; top: 1.5rem; right: 1.5rem; color: rgba(241, 233, 217, .38); font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; }
+    .visit-value { margin: 0; color: var(--text-primary); font-size: .95rem; font-weight: 600; }
+    .visit-caption { margin: .35rem 0 1.3rem; color: var(--text-secondary); font-size: .68rem; line-height: 1.6; }
+    .visit-action { min-height: 2.7rem; padding: .6rem .85rem; color: rgba(241, 233, 217, .7); font-size: .62rem; }
+    .visit-action:disabled { opacity: .66; cursor: not-allowed; }
+    .visit-action[aria-disabled="true"] { opacity: .66; cursor: not-allowed; }
+    .hours-list { margin: 0; }
+    .hours-list div { display: flex; justify-content: space-between; gap: .8rem; padding: .5rem 0; border-top: 1px solid rgba(241, 233, 217, .12); font-size: .72rem; }
+    .hours-list dt { color: var(--text-secondary); }
+    .hours-list dd { margin: 0; color: var(--text-primary); text-align: right; }
+    .sample-details-note { margin: 1rem 0 0; color: rgba(195, 205, 194, .72); font-family: var(--mono); font-size: .56rem; letter-spacing: .05em; line-height: 1.7; }
+
+    .product-dialog {
+      width: min(92vw, 48rem);
+      max-width: 48rem;
+      max-height: min(88svh, 52rem);
+      overflow: auto;
+      padding: 0;
+      border: 1px solid rgba(241, 233, 217, .18);
+      border-radius: 1.4rem;
+      color: var(--text-primary);
+      background: #263B36;
+      box-shadow: 0 24px 90px rgba(7, 16, 13, .52);
+    }
+
+    .product-dialog::backdrop { background: rgba(7, 16, 13, .76); backdrop-filter: blur(9px); }
+    .product-dialog[open] { animation: dialog-arrive .45s var(--ease-out) both; }
+
+    @keyframes dialog-arrive {
+      from { opacity: 0; transform: translateY(16px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .product-dialog-panel { position: relative; padding: clamp(1.5rem, 5vw, 3.25rem); }
+    .dialog-close { position: absolute; top: 1rem; right: 1rem; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid rgba(241, 233, 217, .2); border-radius: 50%; color: var(--text-primary); background: rgba(241, 233, 217, .06); font-size: 1.5rem; cursor: pointer; transition: transform .3s var(--ease-out), background .3s ease; }
+    .dialog-close:hover { background: rgba(211, 123, 104, .2); transform: rotate(90deg); }
+    .product-dialog .eyebrow { margin-right: 3rem; }
+    .product-dialog .section-title { max-width: 11ch; font-size: clamp(2.4rem, 6vw, 4.2rem); }
+    .product-dialog-copy { max-width: 46ch; margin: 1rem 0 1.6rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.8; }
+    .product-options { display: grid; gap: .65rem; }
+    .product-option { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 1rem; border: 1px solid rgba(241, 233, 217, .12); border-radius: .8rem; background: rgba(241, 233, 217, .035); }
+    .product-option strong { display: block; color: var(--text-primary); font-size: .82rem; }
+    .product-option small { display: block; margin-top: .2rem; color: var(--text-secondary); font-size: .68rem; }
+    .product-option b { flex: 0 0 auto; color: var(--accent-hover); font-family: var(--mono); font-size: .72rem; font-weight: 400; }
+    .product-dialog .sample-details-note { margin-top: 1.25rem; }
+    .dialog-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+
     .closing {
       position: relative;
       min-height: 78svh;
@@ -1058,28 +1287,72 @@
 
     @media (max-width: 900px) {
       .header-nav { gap: 1rem; }
-      .header-nav a:not(.button):nth-child(2) { display: none; }
+      .header-nav { gap: .7rem; font-size: .76rem; }
       .opening-grid { grid-template-columns: 1fr .8fr; gap: 3rem; }
       .taster-grid { gap: 4rem; }
       .brew-grid { gap: 4rem; }
       .faq-grid { gap: 4rem; }
+      .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .visit-card:last-child { grid-column: 1 / -1; }
       .shelf-card:nth-child(2) { margin-top: 3rem; }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 760px) {
       :root { --page-pad: 1.25rem; }
       .site-header { gap: 1rem; padding-top: .85rem; }
       .wordmark { gap: .5rem; font-size: .68rem; letter-spacing: .1em; }
       .wordmark-mark { width: 1.45rem; height: 1.45rem; }
-      .header-nav { gap: .65rem; font-size: .72rem; }
-      .header-nav a:not(.button) { display: none; }
-      .header-nav .button { min-height: 2.7rem; padding: .65rem .85rem; font-size: .68rem; }
-      .hero-stage { min-height: 0; }
+      .site-header { position: absolute; align-items: center; }
+      .nav-toggle { display: inline-flex; }
+      .header-nav {
+        position: absolute;
+        top: calc(100% + .35rem);
+        right: var(--page-pad);
+        left: var(--page-pad);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: .15rem;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 .65rem;
+        border: 1px solid transparent;
+        border-radius: 1rem;
+        opacity: 0;
+        visibility: hidden;
+        background: rgba(22, 39, 32, .94);
+        box-shadow: 0 18px 50px rgba(7, 16, 13, .3);
+        backdrop-filter: blur(16px);
+        transform: translateY(-.45rem);
+        transition: max-height .5s var(--ease-out), opacity .35s ease, transform .5s var(--ease-out), visibility .35s ease, padding .35s ease, border-color .35s ease;
+      }
+      .site-header.nav-open .header-nav {
+        max-height: 17rem;
+        padding: .6rem;
+        border-color: rgba(241, 233, 217, .16);
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .header-nav a:not(.button) { display: flex; min-height: 2.9rem; align-items: center; padding: .6rem .75rem; }
+      .header-nav a:not(.button):nth-child(2) { display: flex; }
+      .header-nav a:not(.button)::after { right: .75rem; bottom: .35rem; left: .75rem; }
+      .header-nav .button { min-height: 2.9rem; margin-top: .35rem; padding: .65rem .9rem; font-size: .72rem; }
+      .hero { height: 300svh; min-height: 300svh; }
+      .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
+      .band { top: 51%; right: var(--page-pad); left: var(--page-pad); width: auto; max-width: 31rem; padding: .75rem .4rem; }
+      .band--soft, .band--settle { top: 51%; width: auto; max-width: 31rem; }
+      .band .eyebrow { font-size: .56rem; }
+      .band--one .headline { max-width: 11ch; font-size: clamp(3rem, 12vw, 4.25rem); }
+      .band--soft .headline { max-width: 11ch; font-size: clamp(2.65rem, 10vw, 3.8rem); }
+      .band--settle .headline { max-width: 11ch; font-size: clamp(2.8rem, 10.5vw, 4rem); }
+      .band--one .static-extra { display: none; }
       .hero-illustration { top: 43%; left: 55%; width: 93vw; opacity: .7; }
       .hero-art { background: radial-gradient(ellipse at 58% 45%, rgba(128, 150, 118, .4), transparent 52%), linear-gradient(155deg, #263C35, #45564A); }
       .hero-index { right: var(--page-pad); bottom: 1.3rem; font-size: .52rem; }
-      .hero-label { top: auto; bottom: 4.2rem; left: var(--page-pad); font-size: .52rem; }
-      .scroll-cue { display: none; }
+      .hero-label { top: 4.6rem; left: var(--page-pad); font-size: .5rem; }
+      .scroll-cue { display: flex; bottom: calc(.95rem + env(safe-area-inset-bottom)); font-size: .5rem; }
+      .scroll-cue-line { width: 1.8rem; }
       .section { padding-block: 5.5rem; }
       .opening { min-height: 78svh; }
       .opening-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -1102,6 +1375,11 @@
       .brew.is-open .brew-choices { max-height: 18rem; }
       .choice-link { min-height: 3.5rem; }
       .faq-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .visit-card:last-child { grid-column: auto; }
+      .visit-card { min-height: 0; }
+      .product-option { align-items: flex-start; }
+      .dialog-actions { display: grid; grid-template-columns: 1fr; }
       .closing { min-height: 70svh; }
       .closing::before { top: 18%; width: 86vw; }
       .footer-top, .footer-bottom { flex-direction: column; }
@@ -1109,37 +1387,21 @@
       .footer-bottom { gap: .5rem; }
     }
 
-    @media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce) {
-      .hero { height: auto; min-height: 100svh; }
-      .hero-stage { position: relative; top: auto; height: 100svh; min-height: 37rem; }
-      .band { display: none; }
-      .band--one {
-        top: auto;
-        right: var(--page-pad);
-        bottom: clamp(6.5rem, 15vh, 9rem);
-        left: var(--page-pad);
-        display: block;
-        width: auto;
-        padding: 1.1rem 1rem 1.2rem .3rem;
-        opacity: 1;
-        transform: none;
-      }
-      .band--one::before { inset: -16% -8% -18% -8%; opacity: .75; background: radial-gradient(ellipse 95% 90% at 32% 60%, rgba(7, 16, 13, .74), rgba(7, 16, 13, .52) 55%, rgba(7, 16, 13, 0) 100%); }
-      .band--one .eyebrow { display: none; }
-      .band--one .headline { max-width: 12ch; font-size: clamp(3.1rem, 14vw, 5rem); opacity: 1 !important; transform: none !important; }
-      .band--one .char { opacity: 1 !important; transform: none !important; }
-      .band--one .static-extra { display: block; max-width: 31ch; }
-      .band--one .static-extra p { margin: .85rem 0 1.2rem; color: var(--text-secondary); font-size: .88rem; text-shadow: var(--tshadow); }
-      .band--one .static-extra .button { text-shadow: none; }
-      .hero-label { top: auto; bottom: 2rem; left: var(--page-pad); }
-      .hero-index { display: none; }
-      .section-thread { right: -15%; width: 85vw; opacity: .22; }
-      .loading-ring { display: none; }
-      .scroll-cue { display: none; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .hero { height: auto; min-height: 100svh; }
+      .hero-stage { position: relative; top: auto; height: 100svh; min-height: 37rem; }
+      .band--one { top: auto; right: var(--page-pad); bottom: clamp(6.5rem, 15vh, 9rem); left: var(--page-pad); width: auto; padding: 1.1rem 1rem 1.2rem .3rem; opacity: 1 !important; transform: none; }
+      .band--one::before { inset: -16% -8% -18% -8%; opacity: .75; background: radial-gradient(ellipse 95% 90% at 32% 60%, rgba(7, 16, 13, .74), rgba(7, 16, 13, .52) 55%, rgba(7, 16, 13, 0) 100%); }
+      .band--one .eyebrow { display: none; }
+      .band--one .headline { max-width: 12ch; font-size: clamp(3.1rem, 14vw, 5rem); opacity: 1 !important; transform: none !important; filter: none !important; }
+      .band--one .char { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .band--one .static-extra { display: block; max-width: 31ch; }
+      .band--one .static-extra p { margin: .85rem 0 1.2rem; color: var(--text-secondary); font-size: .88rem; text-shadow: var(--tshadow); }
+      .hero-label { top: auto; bottom: 2rem; left: var(--page-pad); }
+      .hero-index, .scroll-cue, .loading-ring { display: none; }
+      .site-header { animation: none; }
+      .cursor-ring, .cursor-dot { display: none !important; }
       *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
@@ -1155,6 +1417,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to the coffee</a>
   <div class="environment" aria-hidden="true"></div>
+  <div class="page-progress" aria-hidden="true"><span id="pageProgressBar"></span></div>
 
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Kova Roasters home">
@@ -1164,9 +1427,13 @@
       </svg>
       <span>Kova Roasters</span>
     </a>
-    <nav class="header-nav" aria-label="Main navigation">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="menu-line" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="header-nav" id="mainNav" aria-label="Main navigation">
       <a href="#coffee">Our coffee</a>
       <a href="#brew">Brew your way</a>
+      <a href="#visit">Visit Kova</a>
       <a class="button shop-link" href="#taster">Shop All Coffee <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
   </header>
@@ -1206,7 +1473,7 @@
           </svg>
         </div>
         <div class="poster" id="heroPoster" aria-hidden="true"></div>
-        <video class="hero-video" id="heroVideo" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+        <video class="hero-video" id="heroVideo" preload="none" muted playsinline loop aria-hidden="true" tabindex="-1"></video>
         <div class="scrim" aria-hidden="true"></div>
         <div class="hero-grain" aria-hidden="true"></div>
         <span class="hero-label chip" id="heroMediaLabel">AI-generated video atmosphere, not product footage</span>
@@ -1241,7 +1508,7 @@
       </div>
     </section>
 
-    <section class="section opening" id="coffee" data-reveal-section>
+    <section class="section opening" id="coffee" data-reveal-section data-story-section>
       <div class="ring-ornament" aria-hidden="true"></div>
       <svg class="section-thread" viewBox="0 0 500 780" aria-hidden="true"><path id="brewPath" data-draw pathLength="1000" d="M260 0C72 126 414 202 236 330S89 532 258 780"/></svg>
       <div class="section-inner opening-grid">
@@ -1253,7 +1520,7 @@
       </div>
     </section>
 
-    <section class="section taster" id="taster" data-reveal-section>
+    <section class="section taster" id="taster" data-reveal-section data-story-section>
       <div class="section-inner taster-grid">
         <div class="taster-art reveal" data-delay="2">
           <img src="assets/hero-static.webp" alt="Coffee pouring into a pale celadon cup beside a bright café window." loading="lazy" decoding="async">
@@ -1270,7 +1537,7 @@
       </div>
     </section>
 
-    <section class="section shelf" id="shelf" data-reveal-section>
+    <section class="section shelf" id="shelf" data-reveal-section data-story-section>
       <div class="section-inner">
         <div class="shelf-heading">
           <div class="reveal">
@@ -1287,6 +1554,7 @@
             </div>
             <h3>Whole bean &amp; ground</h3>
             <p>Small-batch specialty coffee, freshly roasted.</p>
+            <button class="product-more" type="button" data-product="coffee" aria-haspopup="dialog">Explore coffee details <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </article>
           <article class="shelf-card reveal" data-delay="2">
             <div class="shelf-art">
@@ -1295,6 +1563,7 @@
             </div>
             <h3>Brew essentials</h3>
             <p>Simple tools for making a cup your way.</p>
+            <button class="product-more" type="button" data-product="brew" aria-haspopup="dialog">Explore brew essentials <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </article>
           <article class="shelf-card reveal" data-delay="3">
             <div class="shelf-art">
@@ -1303,13 +1572,14 @@
             </div>
             <h3>Flavored packs</h3>
             <p>A little more choice for the cup you want today.</p>
+            <button class="product-more" type="button" data-product="flavored" aria-haspopup="dialog">Explore flavored packs <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </article>
         </div>
         <span class="ai-disclosure"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor"/><path d="M10 9v5m0-8h.01" stroke="currentColor" stroke-linecap="round"/></svg>AI-generated atmosphere images, not product photography</span>
       </div>
     </section>
 
-    <section class="section brew" id="brew" data-reveal-section>
+    <section class="section brew" id="brew" data-reveal-section data-story-section>
       <div class="section-inner brew-grid">
         <div class="reveal">
           <p class="eyebrow">Your cup, your pace</p>
@@ -1330,7 +1600,7 @@
       </div>
     </section>
 
-    <section class="section faq" id="questions" data-reveal-section>
+    <section class="section faq" id="questions" data-reveal-section data-story-section>
       <div class="section-inner faq-grid">
         <div class="reveal">
           <p class="eyebrow">Before the first cup</p>
@@ -1349,7 +1619,45 @@
       </div>
     </section>
 
-    <section class="section closing" id="shop" data-reveal-section>
+    <section class="section visit" id="visit" data-reveal-section data-story-section>
+      <div class="section-inner visit-inner">
+        <div class="visit-heading reveal">
+          <p class="eyebrow">Good to know</p>
+          <h2 class="section-title">Find your way to Kova.</h2>
+          <p class="section-copy">The examples below are placeholders. Replace them with Kova’s actual contact details before inviting customers.</p>
+        </div>
+        <div class="visit-grid">
+          <article class="visit-card reveal" data-delay="1">
+            <span class="visit-icon" aria-hidden="true">01</span>
+            <p class="eyebrow">WhatsApp</p>
+            <h3>Ask about a roast.</h3>
+            <p class="visit-value">+91 00000 00000</p>
+            <p class="visit-caption">Sample number, not connected.</p>
+        <button class="button button--quiet visit-action" id="whatsappAction" type="button" disabled>WhatsApp number needed</button>
+          </article>
+          <article class="visit-card reveal" data-delay="2">
+            <span class="visit-icon" aria-hidden="true">02</span>
+            <p class="eyebrow">Directions</p>
+            <h3>Come by for a cup.</h3>
+            <p class="visit-value">Kova Roasters, Your City</p>
+            <p class="visit-caption">Sample address, replace before launch.</p>
+        <button class="button button--quiet visit-action" id="mapAction" type="button" disabled>Map link needed</button>
+          </article>
+          <article class="visit-card reveal" data-delay="3">
+            <span class="visit-icon" aria-hidden="true">03</span>
+            <p class="eyebrow">Opening hours</p>
+            <h3>Take your time.</h3>
+            <dl class="hours-list">
+              <div><dt>Every day</dt><dd>8:00 am – 6:00 pm</dd></div>
+            </dl>
+            <p class="visit-caption">Sample hours, replace before launch.</p>
+          </article>
+        </div>
+        <p class="sample-details-note">Sample business details are shown for layout only.</p>
+      </div>
+    </section>
+
+    <section class="section closing" id="shop" data-reveal-section data-story-section>
       <div class="section-inner reveal">
         <p class="eyebrow">The first sip</p>
         <h2 class="section-title">Make room for a good cup.</h2>
@@ -1380,6 +1688,24 @@
     </div>
   </footer>
 
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <div class="product-dialog-panel">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Close product details">×</button>
+      <p class="eyebrow" id="productDialogKicker">Kova shelf</p>
+      <h2 class="section-title" id="productDialogTitle">Coffee details</h2>
+      <p class="product-dialog-copy" id="productDialogCopy"></p>
+      <div class="product-options" id="productOptions"></div>
+      <p class="sample-details-note">Sample names, sizes, and prices for layout only. Replace with Kova’s real product list.</p>
+      <div class="dialog-actions">
+        <button class="button button--quiet" id="dialogCloseAlt" type="button">Back to the shelf</button>
+        <a class="button shop-link" id="dialogShopLink" href="#taster">Shop All Coffee <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
   <script>
     (() => {
       const MEDIA_READY = true;
@@ -1388,6 +1714,8 @@
       const STATIC_URL = 'assets/hero-static.webp';
       const VIDEO_BYTES = 1744862;
       const SHOP_URL = ''; // Add the verified Shopify collection URL before launch.
+      const WHATSAPP_NUMBER = ''; // Add the verified Kova number without + or spaces.
+      const MAPS_URL = ''; // Add the verified café directions link.
       const STALL_MS = 20000;
       const RING_LENGTH = 126;
 
@@ -1397,6 +1725,8 @@
       const poster = document.getElementById('heroPoster');
       const ring = document.getElementById('loadingRing');
       const heroMediaLabel = document.getElementById('heroMediaLabel');
+      video.loop = true;
+      video.muted = true;
       const bands = [...document.querySelectorAll('[data-band]')].map(el => ({
         el,
         start: Number(el.dataset.start),
@@ -1407,22 +1737,13 @@
         lastActive: null
       }));
 
-      const GATES = [
-        '(max-width: 720px)',
-        '(orientation: portrait) and (max-width: 1024px)',
-        '(orientation: portrait) and (pointer: coarse)',
-        '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-        '(prefers-reduced-motion: reduce)'
-      ];
-      const MQLS = GATES.map(query => matchMedia(query));
+      const GATES = ['(prefers-reduced-motion: reduce)'];
       let scrollCopyOn = false;
       let heroOnScreen = false;
       let target = 0;
       let shown = 0;
       let rafId = null;
       let lastTick = 0;
-      let loadStart = performance.now();
-      let loadK = 0;
       let started = false;
       let motionComplete = false;
       let interactionComplete = false;
@@ -1494,18 +1815,20 @@
         band.el.style.setProperty('--k', k.toFixed(3));
       }
 
-      function updateCaptions(progress, now = performance.now()) {
-        const rampElapsed = clamp((now - loadStart) / 1300, 0, 1);
-        loadK = smoothstep(rampElapsed, 0, 1);
-
+      function updateCaptions(progress) {
+        stage.style.setProperty('--hero-progress', progress.toFixed(3));
+        stage.style.setProperty('--handoff-progress', smoothstep(progress, .78, 1).toFixed(3));
         bands.forEach((band, index) => {
           const { start, end, entrance } = band;
-          const fade = Math.min(.02, (end - start) / 3);
-          const fadeIn = index === 0 ? 1 : smoothstep(progress, start, start + fade);
+          const fade = Math.min(.06, (end - start) * .18);
+          const fadeIn = smoothstep(progress, start, start + fade);
           const fadeOut = index === bands.length - 1 ? 1 : 1 - smoothstep(progress, end - fade, end);
           const opacity = fadeIn * fadeOut;
-          let k = clamp((progress - start) / Math.min(.025, (end - start) * .35), 0, 1);
-          if (index === 0) k = Math.max(k, loadK);
+          const k = clamp((progress - start) / Math.min(.065, (end - start) * .3), 0, 1);
+          const horizontalShift = (progress - .5) * (index === 1 ? 26 : -18);
+          const verticalShift = (.5 - progress) * (index === 2 ? 10 : 14);
+          band.el.style.setProperty('--copy-shift-x', `${horizontalShift.toFixed(1)}px`);
+          band.el.style.setProperty('--copy-shift-y', `${verticalShift.toFixed(1)}px`);
           setBandOpacity(band, opacity);
           setBandK(band, k);
           const isActive = opacity > .5;
@@ -1545,13 +1868,12 @@
         } else {
           rafId = requestAnimationFrame(tick);
         }
-        updateCaptions(shown, now);
+        updateCaptions(shown);
       }
 
       function onScroll() {
         target = heroProgress();
         if (rafId === null && heroOnScreen && scrollCopyOn) rafId = requestAnimationFrame(tick);
-        drawSectionLines();
       }
 
       async function loadHeroBlob() {
@@ -1707,7 +2029,7 @@
         heroOnScreen = entries[0].isIntersecting;
         if (heroOnScreen && scrollCopyOn) {
           onScroll();
-          if (MEDIA_READY && video.readyState >= 2 && !video.ended) playHeroVideo();
+          if (MEDIA_READY && video.readyState >= 2) playHeroVideo();
         }
         else if (!heroOnScreen && rafId !== null) {
           cancelAnimationFrame(rafId);
@@ -1731,7 +2053,31 @@
       document.querySelectorAll('[data-reveal-section]').forEach(section => revealObserver.observe(section));
 
       const drawItems = [...document.querySelectorAll('[data-draw]')];
+      const storySections = [...document.querySelectorAll('[data-story-section]')];
+      const navStorySections = ['coffee', 'brew', 'visit'].map(id => document.getElementById(id)).filter(Boolean);
+      const storyNavLinks = [...document.querySelectorAll('.header-nav a[href^="#"]')];
+      function updateStoryProgress() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        document.documentElement.style.setProperty('--page-progress', clamp(window.scrollY / maxScroll, 0, 1).toFixed(3));
+        storySections.forEach(section => {
+          const rect = section.getBoundingClientRect();
+          const progress = clamp((window.innerHeight - rect.top) / Math.max(1, window.innerHeight + rect.height), 0, 1);
+          section.style.setProperty('--story-progress', progress.toFixed(3));
+        });
+
+        const center = window.innerHeight * .48;
+        const current = navStorySections.find(section => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= center && rect.bottom > center;
+        });
+        storyNavLinks.forEach(link => {
+          if (current && link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
       function drawSectionLines() {
+        updateStoryProgress();
         drawItems.forEach(path => {
           const rect = path.closest('section').getBoundingClientRect();
           const range = Math.max(1, rect.height + window.innerHeight);
@@ -1757,7 +2103,13 @@
           holdButton.querySelector('small').textContent = 'Choose your coffee';
         }
         if (brewChoices) brewChoices.setAttribute('aria-hidden', 'false');
-        if (!scrollCopyOn) updateCaptions(0);
+        if (!scrollCopyOn) {
+          updateCaptions(0);
+          if (bands[0]) {
+            bands[0].el.setAttribute('aria-hidden', 'false');
+            bands[0].el.inert = false;
+          }
+        }
       }
 
       function unpinFinalStates() {
@@ -1798,7 +2150,7 @@
           rafId = null;
           lastTick = 0;
         } else if (scrollCopyOn) {
-          if (MEDIA_READY && video.readyState >= 2 && !video.ended) playHeroVideo();
+          if (MEDIA_READY && video.readyState >= 2) playHeroVideo();
           onScroll();
         }
       });
@@ -1871,9 +2223,201 @@
         });
       }
 
+      function setupMobileNavigation() {
+        const header = document.querySelector('.site-header');
+        const toggle = document.getElementById('navToggle');
+        const nav = document.getElementById('mainNav');
+        if (!header || !toggle || !nav) return;
+        header.classList.add('is-ready');
+
+        function setOpen(open) {
+          header.classList.toggle('nav-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        }
+
+        toggle.addEventListener('click', () => setOpen(!header.classList.contains('nav-open')));
+        nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('pointerdown', event => {
+          if (!header.contains(event.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape') setOpen(false);
+        });
+        addEventListener('resize', () => { if (innerWidth > 760) setOpen(false); }, { passive: true });
+      }
+
+      const productDetails = {
+        coffee: {
+          title: 'Whole bean & ground',
+          description: 'A sample look at Kova’s roast shelf. Choose a roast, then pick whole bean or ground when the real shop is connected.',
+          items: [
+            ['Kova Morning', '250 g · medium roast · whole bean or ground', '₹499'],
+            ['Kova Afterglow', '250 g · dark roast · whole bean or ground', '₹549']
+          ]
+        },
+        brew: {
+          title: 'Brew essentials',
+          description: 'Simple sample tools for a slower cup at home. Replace these examples with the exact items Kova sells.',
+          items: [
+            ['Ceramic pour-over', 'One-cup dripper · sample item', '₹899'],
+            ['Paper filters', '40 filters · sample pack', '₹199']
+          ]
+        },
+        flavored: {
+          title: 'Flavored coffee packs',
+          description: 'Two sample flavors for the Kova shelf. Real names, sizes, and ingredients should be added before sale.',
+          items: [
+            ['Cardamom Cream', '100 g · sample flavor', '₹249'],
+            ['Cocoa Hazelnut', '100 g · sample flavor', '₹249']
+          ]
+        }
+      };
+
+      function setupProductDialog() {
+        const dialog = document.getElementById('productDialog');
+        const title = document.getElementById('productDialogTitle');
+        const copy = document.getElementById('productDialogCopy');
+        const options = document.getElementById('productOptions');
+        if (!dialog || !title || !copy || !options || typeof dialog.showModal !== 'function') return;
+        let lastTrigger = null;
+
+        document.querySelectorAll('[data-product]').forEach(trigger => {
+          trigger.setAttribute('aria-controls', 'productDialog');
+          trigger.addEventListener('click', () => {
+            const details = productDetails[trigger.dataset.product];
+            if (!details) return;
+            lastTrigger = trigger;
+            title.textContent = details.title;
+            copy.textContent = details.description;
+            options.replaceChildren();
+            details.items.forEach(([name, detailsText, price]) => {
+              const row = document.createElement('div');
+              row.className = 'product-option';
+              const info = document.createElement('span');
+              const productName = document.createElement('strong');
+              const productMeta = document.createElement('small');
+              const productPrice = document.createElement('b');
+              productName.textContent = name;
+              productMeta.textContent = detailsText;
+              productPrice.textContent = price;
+              info.append(productName, productMeta);
+              row.append(info, productPrice);
+              options.appendChild(row);
+            });
+            dialog.showModal();
+          });
+        });
+
+        ['dialogClose', 'dialogCloseAlt'].forEach(id => {
+          document.getElementById(id)?.addEventListener('click', () => dialog.close());
+        });
+        dialog.addEventListener('click', event => {
+          if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => lastTrigger?.focus());
+      }
+
+      function setupSampleContactActions() {
+        const whatsapp = document.getElementById('whatsappAction');
+        const map = document.getElementById('mapAction');
+        if (whatsapp && /^\d{8,15}$/.test(WHATSAPP_NUMBER)) {
+          whatsapp.disabled = false;
+          whatsapp.textContent = 'Message Kova on WhatsApp';
+          whatsapp.addEventListener('click', () => window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Kova Roasters')}`, '_blank', 'noopener'));
+        }
+        if (map && /^https:\/\//i.test(MAPS_URL)) {
+          map.disabled = false;
+          map.textContent = 'Open directions';
+          map.addEventListener('click', () => window.open(MAPS_URL, '_blank', 'noopener'));
+        }
+      }
+
+      function setupPointerInteractions() {
+        const finePointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+        const body = document.body;
+        const cursorRing = document.getElementById('cursorRing');
+        const cursorDot = document.getElementById('cursorDot');
+        let pointerFrame = null;
+        let pointer = null;
+        let isRunning = false;
+        const magnets = [...document.querySelectorAll('.button:not(.visit-action), .product-more')];
+        magnets.forEach(element => element.setAttribute('data-magnetic', ''));
+
+        function start() {
+          if (!finePointer.matches || !cursorRing || !cursorDot || isRunning) return;
+          isRunning = true;
+          body.classList.add('has-custom-cursor');
+          document.addEventListener('pointermove', onPointerMove, { passive: true });
+          document.addEventListener('pointerover', onPointerOver, { passive: true });
+          document.addEventListener('pointerout', onPointerOut, { passive: true });
+          document.addEventListener('pointerdown', () => cursorRing.classList.add('is-active'), { passive: true });
+          document.addEventListener('pointerup', () => cursorRing.classList.remove('is-active'), { passive: true });
+          document.addEventListener('pointerenter', () => body.classList.add('cursor-visible'));
+          document.addEventListener('pointerleave', () => body.classList.remove('cursor-visible'));
+        }
+
+        function onPointerMove(event) {
+          if (event.pointerType !== 'mouse') return;
+          body.classList.add('cursor-visible');
+          pointer = { x: event.clientX, y: event.clientY };
+          if (pointerFrame !== null) return;
+          pointerFrame = requestAnimationFrame(() => {
+            pointerFrame = null;
+            const { x, y } = pointer;
+            cursorRing.style.left = `${x}px`;
+            cursorRing.style.top = `${y}px`;
+            cursorDot.style.left = `${x}px`;
+            cursorDot.style.top = `${y}px`;
+            magnets.forEach(element => {
+              const rect = element.getBoundingClientRect();
+              if (x < rect.left - 18 || x > rect.right + 18 || y < rect.top - 18 || y > rect.bottom + 18) {
+                element.style.setProperty('--mag-x', '0px');
+                element.style.setProperty('--mag-y', '0px');
+                return;
+              }
+              const dx = (x - (rect.left + rect.width / 2)) * .12;
+              const dy = (y - (rect.top + rect.height / 2)) * .12;
+              element.style.setProperty('--mag-x', `${clamp(dx, -6, 6).toFixed(1)}px`);
+              element.style.setProperty('--mag-y', `${clamp(dy, -6, 6).toFixed(1)}px`);
+            });
+          });
+        }
+
+        function onPointerOver(event) {
+          const target = event.target instanceof Element ? event.target.closest('a, button, summary, [role="button"]') : null;
+          if (target && !target.hasAttribute('disabled')) cursorRing.classList.add('is-active');
+        }
+
+        function onPointerOut(event) {
+          const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest('a, button, summary, [role="button"]') : null;
+          if (!next) cursorRing.classList.remove('is-active');
+        }
+
+        start();
+        finePointer.addEventListener('change', event => {
+          if (event.matches) start();
+          else {
+            isRunning = false;
+            body.classList.remove('has-custom-cursor', 'cursor-visible');
+            document.removeEventListener('pointermove', onPointerMove);
+            document.removeEventListener('pointerover', onPointerOver);
+            document.removeEventListener('pointerout', onPointerOut);
+            magnets.forEach(element => {
+              element.style.setProperty('--mag-x', '0px');
+              element.style.setProperty('--mag-y', '0px');
+            });
+          }
+        });
+      }
+
       document.getElementById('year').textContent = String(new Date().getFullYear());
       splitHeadlines();
       setupShopLinks();
+      setupMobileNavigation();
+      setupProductDialog();
+      setupSampleContactActions();
+      setupPointerInteractions();
       bindBloom();
       applyHeroMode();
       drawSectionLines();
